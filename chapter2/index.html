@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 2: Diversity in the Living World</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .slide-container {
+            width: 100%;
+            min-height: 100vh;
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .slide-container.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-content {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 1000px;
+            width: 95%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-title {
+            font-size: 2.2em;
+            color: #0d7377;
+            text-align: center;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .slide-text {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #333;
+            text-align: center;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .prev-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #11998e, #38ef7d, #f5576c, #f093fb);
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        .slide-number {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #0d7377;
+        }
+
+        .home-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #0d7377;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .home-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        @keyframes grow {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        .floating { animation: float 3s ease-in-out infinite; }
+        .bouncing { animation: bounce 1s ease-in-out infinite; }
+        .swaying { animation: sway 2s ease-in-out infinite; }
+
+        .highlight {
+            background: linear-gradient(120deg, #11998e 0%, #38ef7d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        /* Nature scene */
+        .nature-scene {
+            background: linear-gradient(to bottom, #87CEEB 0%, #98FB98 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            position: relative;
+            min-height: 200px;
+            overflow: hidden;
+        }
+
+        .tree {
+            position: absolute;
+            bottom: 20px;
+            font-size: 80px;
+        }
+
+        .bird {
+            position: absolute;
+            font-size: 30px;
+            animation: flyBird 5s linear infinite;
+        }
+
+        @keyframes flyBird {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(calc(100% + 100px)); }
+        }
+
+        /* Plant types display */
+        .plant-types {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .plant-card {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            width: 280px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .plant-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .plant-icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+        }
+
+        .plant-name {
+            font-size: 1.4em;
+            color: #0d7377;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .plant-desc {
+            font-size: 1em;
+            color: #555;
+        }
+
+        /* Animal gallery */
+        .animal-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .animal-item {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .animal-item:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .animal-emoji {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .animal-name {
+            font-size: 1em;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* Leaf venation */
+        .venation-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .venation-card {
+            background: white;
+            border: 3px solid #38ef7d;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            width: 300px;
+        }
+
+        .leaf-icon {
+            font-size: 80px;
+            margin-bottom: 15px;
+        }
+
+        .venation-type {
+            font-size: 1.3em;
+            color: #0d7377;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Root types */
+        .root-display {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .root-card {
+            background: linear-gradient(135deg, #d4a574 0%, #8B4513 100%);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            width: 280px;
+            color: white;
+        }
+
+        .root-icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+        }
+
+        /* Habitat cards */
+        .habitat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .habitat-card {
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .habitat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .habitat-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .habitat-name {
+            font-size: 1.2em;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Comparison table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 15px;
+            font-size: 1.1em;
+        }
+
+        .comparison-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .comparison-table tr:hover {
+            background: #e8f5e9;
+        }
+
+        /* Info box */
+        .info-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            color: white;
+        }
+
+        .info-title {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Activity box */
+        .activity-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 3px dashed #11998e;
+        }
+
+        .activity-title {
+            font-size: 1.3em;
+            color: #0d7377;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Scientist card */
+        .scientist-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            border-radius: 20px;
+            padding: 25px;
+            color: white;
+            margin: 20px 0;
+        }
+
+        .scientist-icon {
+            font-size: 80px;
+        }
+
+        /* Seed comparison */
+        .seed-display {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .seed-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            width: 280px;
+        }
+
+        .seed-icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+        }
+
+        /* Conservation box */
+        .conservation-box {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #f5576c;
+        }
+
+        /* Emoji container */
+        .emoji-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .emoji-item {
+            font-size: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .emoji-item:hover {
+            transform: scale(1.3) rotate(10deg);
+        }
+
+        /* Movement types */
+        .movement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .movement-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .movement-card:hover {
+            transform: scale(1.05);
+        }
+
+        .movement-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        /* Wise saying box */
+        .wise-saying {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+            font-style: italic;
+            border: 3px solid #d4a574;
+        }
+
+        .sanskrit-text {
+            font-size: 1.1em;
+            color: #8B4513;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-number" id="slideNumber">1 / 20</div>
+    <a href="../index.html" class="home-btn">Home</a>
+
+    <!-- Slide 1: Title -->
+    <div class="slide-container active" id="slide1">
+        <div class="slide-content">
+            <h1 class="slide-title">Chapter 2</h1>
+            <h2 class="slide-title" style="font-size: 1.8em; color: #38ef7d;">Diversity in the Living World</h2>
+            <div class="wise-saying">
+                <div class="sanskrit-text">छायामन्यस्य कुर्वन्ति तिष्ठन्ति स्वयमातपे।<br>फलान्यपि परार्थाय वृक्षाः सत्पुरुषा इव॥</div>
+                <p class="slide-text">
+                    Trees stand in the Sun and give shade to others. Their fruits are also for others. 
+                    Likewise, good people bear all hardships and bring welfare to others.
+                </p>
+            </div>
+            <div class="emoji-container">
+                <span class="emoji-item floating">🌳</span>
+                <span class="emoji-item floating" style="animation-delay: 0.5s;">🦋</span>
+                <span class="emoji-item floating" style="animation-delay: 1s;">🐦</span>
+                <span class="emoji-item floating" style="animation-delay: 1.5s;">🌸</span>
+                <span class="emoji-item floating" style="animation-delay: 2s;">🐒</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Nature Walk Introduction -->
+    <div class="slide-container" id="slide2">
+        <div class="slide-content">
+            <h1 class="slide-title">A Nature Walk Adventure!</h1>
+            <div class="nature-scene">
+                <div class="tree" style="left: 10%;">🌳</div>
+                <div class="tree" style="left: 30%;">🌲</div>
+                <div class="tree" style="left: 50%;">🌴</div>
+                <div class="tree" style="left: 70%;">🌳</div>
+                <div class="tree" style="left: 85%;">🌲</div>
+                <div class="bird" style="top: 20%; animation-delay: 0s;">🐦</div>
+                <div class="bird" style="top: 35%; animation-delay: 2s;">🦅</div>
+            </div>
+            <p class="slide-text">
+                Dr Raghu (a scientist) and Maniram chacha (an expert in bird calls) take students on an exciting nature walk!
+            </p>
+            <p class="slide-text" style="margin-top: 15px;">
+                The objective is to experience the <span class="highlight">beauty and variety</span> of plants and animals in nature.
+            </p>
+            <div class="emoji-container">
+                <span class="emoji-item bouncing">👨‍🔬</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.3s;">👴</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.6s;">👧</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.9s;">👦</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Diversity in Plants -->
+    <div class="slide-container" id="slide3">
+        <div class="slide-content">
+            <h1 class="slide-title">Diversity in Plants Around Us</h1>
+            <p class="slide-text">
+                Plants have a variety of features such as:
+            </p>
+            <div class="plant-types">
+                <div class="plant-card">
+                    <div class="plant-icon swaying">🌿</div>
+                    <div class="plant-name">Stems</div>
+                    <div class="plant-desc">Tall/short, hard/soft, green/brown</div>
+                </div>
+                <div class="plant-card">
+                    <div class="plant-icon swaying" style="animation-delay: 0.5s;">🍃</div>
+                    <div class="plant-name">Leaves</div>
+                    <div class="plant-desc">Different shapes and arrangements</div>
+                </div>
+                <div class="plant-card">
+                    <div class="plant-icon swaying" style="animation-delay: 1s;">🌸</div>
+                    <div class="plant-name">Flowers</div>
+                    <div class="plant-desc">Varying in color, shape, and scent</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Diversity in Animals -->
+    <div class="slide-container" id="slide4">
+        <div class="slide-content">
+            <h1 class="slide-title">Diversity in Animals Around Us</h1>
+            <p class="slide-text">
+                Animals live in different places, eat different foods, and move in different ways!
+            </p>
+            <div class="animal-gallery">
+                <div class="animal-item">
+                    <div class="animal-emoji">🐦</div>
+                    <div class="animal-name">Crow - Flies</div>
+                </div>
+                <div class="animal-item">
+                    <div class="animal-emoji">🐜</div>
+                    <div class="animal-name">Ant - Walks</div>
+                </div>
+                <div class="animal-item">
+                    <div class="animal-emoji">🐄</div>
+                    <div class="animal-name">Cow - Walks</div>
+                </div>
+                <div class="animal-item">
+                    <div class="animal-emoji">🐟</div>
+                    <div class="animal-name">Fish - Swims</div>
+                </div>
+                <div class="animal-item">
+                    <div class="animal-emoji">🐸</div>
+                    <div class="animal-name">Frog - Hops</div>
+                </div>
+                <div class="animal-item">
+                    <div class="animal-emoji">🦋</div>
+                    <div class="animal-name">Butterfly - Flies</div>
+                </div>
+            </div>
+            <p class="slide-text">
+                The variety of plants and animals in a region is called <span class="highlight">BIODIVERSITY</span>!
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 5: Why Grouping? -->
+    <div class="slide-container" id="slide5">
+        <div class="slide-content">
+            <h1 class="slide-title">Why Do We Group Things?</h1>
+            <p class="slide-text">
+                How would you arrange your books and notebooks in groups? Would arranging them in groups help you better organize your school bag?
+            </p>
+            <div class="info-box">
+                <div class="info-title">
+                    <span style="font-size: 1.5em;">💡</span> Importance of Grouping
+                </div>
+                <p class="slide-text" style="color: white; text-align: left;">
+                    Grouping makes it easier to understand and study plants and animals on the basis of their <strong>similarities and differences</strong>.
+                </p>
+            </div>
+            <div class="emoji-container">
+                <span class="emoji-item">📚</span>
+                <span class="emoji-item">📖</span>
+                <span class="emoji-item">📕</span>
+                <span class="emoji-item">📗</span>
+                <span class="emoji-item">📘</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Types of Plants -->
+    <div class="slide-container" id="slide6">
+        <div class="slide-content">
+            <h1 class="slide-title">Types of Plants</h1>
+            <p class="slide-text">
+                Plants can be grouped into <span class="highlight">herbs, shrubs, and trees</span> based on their height and types of stem.
+            </p>
+            <div class="plant-types">
+                <div class="plant-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white;">
+                    <div class="plant-icon">🌳</div>
+                    <div class="plant-name" style="color: white;">TREES</div>
+                    <div class="plant-desc" style="color: #e0f7fa;">
+                        Very tall, hard thick brown woody stems. Branches start higher up. Example: Mango tree
+                    </div>
+                </div>
+                <div class="plant-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <div class="plant-icon">🌿</div>
+                    <div class="plant-name" style="color: white;">SHRUBS</div>
+                    <div class="plant-desc" style="color: #e8eaf6;">
+                        Medium height, many brown woody stems branching close to ground. Example: Rose plant
+                    </div>
+                </div>
+                <div class="plant-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+                    <div class="plant-icon">🌱</div>
+                    <div class="plant-name" style="color: white;">HERBS</div>
+                    <div class="plant-desc" style="color: #fce4ec;">
+                        Small plants with soft green stems. Example: Tomato plant
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Climbers and Creepers -->
+    <div class="slide-container" id="slide7">
+        <div class="slide-content">
+            <h1 class="slide-title">Climbers and Creepers</h1>
+            <div class="plant-types">
+                <div class="plant-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    <div class="plant-icon swaying">🍇</div>
+                    <div class="plant-name">CLIMBERS</div>
+                    <div class="plant-desc">
+                        Plants with weak stems that need support to climb and grow. Example: Grapevine, Money plant
+                    </div>
+                </div>
+                <div class="plant-card" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                    <div class="plant-icon swaying" style="animation-delay: 0.5s;">🍈</div>
+                    <div class="plant-name">CREEPERS</div>
+                    <div class="plant-desc">
+                        Plants that creep along the ground. Example: Watermelon, Pumpkin
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Leaf Venation -->
+    <div class="slide-container" id="slide8">
+        <div class="slide-content">
+            <h1 class="slide-title">Leaf Venation</h1>
+            <p class="slide-text">
+                The pattern of veins on the leaf is called <span class="highlight">venation</span>.
+            </p>
+            <div class="venation-container">
+                <div class="venation-card">
+                    <div class="leaf-icon">🍂</div>
+                    <div class="venation-type">Reticulate Venation</div>
+                    <p class="slide-text" style="font-size: 1em;">
+                        Net-like pattern of veins on both sides of a thick middle vein.
+                        <br><br>
+                        <strong>Examples:</strong> Hibiscus, Mango
+                    </p>
+                </div>
+                <div class="venation-card">
+                    <div class="leaf-icon">🌿</div>
+                    <div class="venation-type">Parallel Venation</div>
+                    <p class="slide-text" style="font-size: 1em;">
+                        Veins run parallel to each other.
+                        <br><br>
+                        <strong>Examples:</strong> Banana, Grass
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Types of Roots -->
+    <div class="slide-container" id="slide9">
+        <div class="slide-content">
+            <h1 class="slide-title">Types of Roots</h1>
+            <p class="slide-text">
+                Do all plants have roots? Are these roots similar? Let's find out!
+            </p>
+            <div class="root-display">
+                <div class="root-card">
+                    <div class="root-icon">🥕</div>
+                    <div class="plant-name" style="color: white;">TAPROOT</div>
+                    <p class="slide-text" style="color: #ffecd2; font-size: 1em;">
+                        One main root with small side roots arising from it.
+                        <br><br>
+                        <strong>Examples:</strong> Mustard, Hibiscus, Carrot
+                    </p>
+                </div>
+                <div class="root-card">
+                    <div class="root-icon">🌾</div>
+                    <div class="plant-name" style="color: white;">FIBROUS ROOT</div>
+                    <p class="slide-text" style="color: #ffecd2; font-size: 1em;">
+                        A bunch of similar-sized thin roots arising from the base of stem.
+                        <br><br>
+                        <strong>Examples:</strong> Grass, Wheat, Rice
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Relationship -->
+    <div class="slide-container" id="slide10">
+        <div class="slide-content">
+            <h1 class="slide-title">Amazing Connection!</h1>
+            <div class="info-box">
+                <div class="info-title">
+                    <span style="font-size: 1.5em;">🔗</span> Did You Know?
+                </div>
+                <p class="slide-text" style="color: white; text-align: left;">
+                    There is a relationship between leaf venation and root types!
+                    <br><br>
+                    <strong>Reticulate venation</strong> plants usually have <strong>taproots</strong>
+                    <br><br>
+                    <strong>Parallel venation</strong> plants usually have <strong>fibrous roots</strong>
+                </p>
+            </div>
+            <table class="comparison-table">
+                <tr>
+                    <th>Plant</th>
+                    <th>Leaf Venation</th>
+                    <th>Root Type</th>
+                </tr>
+                <tr>
+                    <td>Hibiscus</td>
+                    <td>Reticulate</td>
+                    <td>Taproot</td>
+                </tr>
+                <tr>
+                    <td>Chickpea</td>
+                    <td>Reticulate</td>
+                    <td>Taproot</td>
+                </tr>
+                <tr>
+                    <td>Grass</td>
+                    <td>Parallel</td>
+                    <td>Fibrous</td>
+                </tr>
+                <tr>
+                    <td>Wheat</td>
+                    <td>Parallel</td>
+                    <td>Fibrous</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Slide 11: Monocots and Dicots -->
+    <div class="slide-container" id="slide11">
+        <div class="slide-content">
+            <h1 class="slide-title">Monocots and Dicots</h1>
+            <p class="slide-text">
+                Plants can also be grouped based on the number of <span class="highlight">cotyledons</span> (seed parts) in their seeds!
+            </p>
+            <div class="seed-display">
+                <div class="seed-card">
+                    <div class="seed-icon">🫘</div>
+                    <div class="plant-name">DICOTYLEDONS (Dicots)</div>
+                    <p class="slide-text" style="font-size: 1em;">
+                        Seeds with <strong>TWO cotyledons</strong>
+                        <br><br>
+                        Have reticulate venation and taproot
+                        <br><br>
+                        <strong>Examples:</strong> Chickpea, Kidney beans
+                    </p>
+                </div>
+                <div class="seed-card">
+                    <div class="seed-icon">🌽</div>
+                    <div class="plant-name">MONOCOTYLEDONS (Monocots)</div>
+                    <p class="slide-text" style="font-size: 1em;">
+                        Seeds with <strong>ONE cotyledon</strong>
+                        <br><br>
+                        Have parallel venation and fibrous roots
+                        <br><br>
+                        <strong>Examples:</strong> Maize, Wheat, Rice
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: Animal Movement -->
+    <div class="slide-container" id="slide12">
+        <div class="slide-content">
+            <h1 class="slide-title">How Animals Move</h1>
+            <p class="slide-text">
+                Different animals have different types of movement and use different body parts!
+            </p>
+            <div class="movement-grid">
+                <div class="movement-card">
+                    <div class="movement-icon">🦅</div>
+                    <div>FLY</div>
+                    <div style="font-size: 0.9em;">Using wings</div>
+                </div>
+                <div class="movement-card">
+                    <div class="movement-icon">🐕</div>
+                    <div>WALK/RUN</div>
+                    <div style="font-size: 0.9em;">Using legs</div>
+                </div>
+                <div class="movement-card">
+                    <div class="movement-icon">🐟</div>
+                    <div>SWIM</div>
+                    <div style="font-size: 0.9em;">Using fins</div>
+                </div>
+                <div class="movement-card">
+                    <div class="movement-icon">🐸</div>
+                    <div>HOP/JUMP</div>
+                    <div style="font-size: 0.9em;">Using legs</div>
+                </div>
+                <div class="movement-card">
+                    <div class="movement-icon">🐛</div>
+                    <div>CRAWL</div>
+                    <div style="font-size: 0.9em;">Using body</div>
+                </div>
+                <div class="movement-card">
+                    <div class="movement-icon">🦘</div>
+                    <div>LEAP</div>
+                    <div style="font-size: 0.9em;">Using legs</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 13: Habitats -->
+    <div class="slide-container" id="slide13">
+        <div class="slide-content">
+            <h1 class="slide-title">Habitats - Where Animals Live</h1>
+            <p class="slide-text">
+                The place where plants and animals live is called their <span class="highlight">HABITAT</span>.
+            </p>
+            <div class="habitat-grid">
+                <div class="habitat-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                    <div class="habitat-icon">🌲</div>
+                    <div class="habitat-name">Forest</div>
+                </div>
+                <div class="habitat-card" style="background: linear-gradient(135deg, #f4d03f 0%, #e67e22 100%);">
+                    <div class="habitat-icon">🏜️</div>
+                    <div class="habitat-name">Desert</div>
+                </div>
+                <div class="habitat-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="habitat-icon">🏔️</div>
+                    <div class="habitat-name">Mountains</div>
+                </div>
+                <div class="habitat-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="habitat-icon">🌊</div>
+                    <div class="habitat-name">Ocean</div>
+                </div>
+                <div class="habitat-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333;">
+                    <div class="habitat-icon">🌿</div>
+                    <div class="habitat-name" style="color: #333;">Grassland</div>
+                </div>
+                <div class="habitat-card" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+                    <div class="habitat-icon">🐸</div>
+                    <div class="habitat-name">Pond/Lake</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 14: Terrestrial and Aquatic -->
+    <div class="slide-container" id="slide14">
+        <div class="slide-content">
+            <h1 class="slide-title">Terrestrial and Aquatic Habitats</h1>
+            <div class="plant-types">
+                <div class="plant-card" style="background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%); color: white;">
+                    <div class="plant-icon">🦁</div>
+                    <div class="plant-name" style="color: white;">TERRESTRIAL</div>
+                    <div class="plant-desc" style="color: #ffecd2;">
+                        Plants and animals that live on <strong>LAND</strong>
+                        <br><br>
+                        Examples: Forests, Deserts, Grasslands, Mountains
+                    </div>
+                </div>
+                <div class="plant-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+                    <div class="plant-icon">🐠</div>
+                    <div class="plant-name" style="color: white;">AQUATIC</div>
+                    <div class="plant-desc" style="color: #e0f7fa;">
+                        Plants and animals that live in <strong>WATER</strong>
+                        <br><br>
+                        Examples: Ponds, Lakes, Rivers, Oceans
+                    </div>
+                </div>
+            </div>
+            <div class="info-box" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                <p class="slide-text" style="color: white;">
+                    <strong>AMPHIBIANS</strong> like frogs can live in water as well as on land!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 15: Adaptations -->
+    <div class="slide-container" id="slide15">
+        <div class="slide-content">
+            <h1 class="slide-title">Adaptations</h1>
+            <p class="slide-text">
+                The special features that enable plants and animals to survive in a particular region are called <span class="highlight">ADAPTATIONS</span>.
+            </p>
+            <div class="plant-types">
+                <div class="plant-card">
+                    <div class="plant-icon">🌵</div>
+                    <div class="plant-name">Desert Cactus</div>
+                    <div class="plant-desc">
+                        Thick fleshy stems store water to survive hot conditions
+                    </div>
+                </div>
+                <div class="plant-card">
+                    <div class="plant-icon">🌲</div>
+                    <div class="plant-name">Deodar Tree</div>
+                    <div class="plant-desc">
+                        Conical shape and sloping branches let snow slide off easily
+                    </div>
+                </div>
+                <div class="plant-card">
+                    <div class="plant-icon">🐫</div>
+                    <div class="plant-name">Camel</div>
+                    <div class="plant-desc">
+                        Long legs, wide hooves, humps to store food for desert survival
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 16: Camels Comparison -->
+    <div class="slide-container" id="slide16">
+        <div class="slide-content">
+            <h1 class="slide-title">Two Types of Camels!</h1>
+            <div class="plant-types">
+                <div class="plant-card" style="background: linear-gradient(135deg, #f4d03f 0%, #e67e22 100%); color: white;">
+                    <div class="plant-icon">🐪</div>
+                    <div class="plant-name" style="color: white;">Hot Desert Camel (Rajasthan)</div>
+                    <div class="plant-desc" style="color: #fff8e1;">
+                        <strong>ONE hump</strong><br>
+                        Long legs with wide hooves<br>
+                        Helps walk on sandy desert without sinking
+                    </div>
+                </div>
+                <div class="plant-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <div class="plant-icon">🐫</div>
+                    <div class="plant-name" style="color: white;">Cold Desert Camel (Ladakh)</div>
+                    <div class="plant-desc" style="color: #e8eaf6;">
+                        <strong>TWO humps</strong><br>
+                        Shorter legs<br>
+                        Long hair from head to neck for warmth
+                    </div>
+                </div>
+            </div>
+            <p class="slide-text" style="margin-top: 20px;">
+                Camels don't lose much water - they excrete small amounts of urine, their dung is dry, and they don't sweat!
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 17: Scientist - Janaki Ammal -->
+    <div class="slide-container" id="slide17">
+        <div class="slide-content">
+            <h1 class="slide-title">Know a Scientist</h1>
+            <div class="scientist-card">
+                <div class="scientist-icon">👩‍🔬</div>
+                <div>
+                    <h3 style="font-size: 1.5em; margin-bottom: 10px;">Janaki Ammal (1897-1984)</h3>
+                    <p style="font-size: 1.1em;">
+                        An Indian botanist dedicated to environmental work. She helped document and preserve India's rich plant biodiversity. 
+                        She played a key role in the 'Save Silent Valley' movement and initiated programmes to document the plant diversity of India.
+                    </p>
+                </div>
+            </div>
+            <div class="scientist-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <div class="scientist-icon">🦅</div>
+                <div>
+                    <h3 style="font-size: 1.5em; margin-bottom: 10px;">Salim Ali (1896-1987)</h3>
+                    <p style="font-size: 1.1em;">
+                        Known as the 'Birdman of India'. He travelled across India to observe diversity in birds and documented their travel routes and habitats. 
+                        He was awarded Padma Vibhushan in 1976.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 18: Conservation -->
+    <div class="slide-container" id="slide18">
+        <div class="slide-content">
+            <h1 class="slide-title">Protecting Biodiversity</h1>
+            <div class="conservation-box">
+                <p class="slide-text" style="text-align: left;">
+                    <strong>What happens when habitats are damaged?</strong><br><br>
+                    Plants and animals lose their homes, food, and other resources. This leads to <span class="highlight">loss of biodiversity</span>.
+                </p>
+            </div>
+            <div class="info-box">
+                <div class="info-title">
+                    <span style="font-size: 1.5em;">🐯</span> Conservation Projects in India
+                </div>
+                <p class="slide-text" style="color: white; text-align: left;">
+                    <strong>Project Tiger (1973)</strong> - To protect Bengal Tigers<br><br>
+                    <strong>Cheetah Reintroduction Project (2022)</strong> - To restore Cheetah population<br><br>
+                    <strong>Great Indian Bustard Protection</strong> - Protected areas in Gujarat, Rajasthan, Maharashtra
+                </p>
+            </div>
+            <div class="emoji-container">
+                <span class="emoji-item">🐯</span>
+                <span class="emoji-item">🐆</span>
+                <span class="emoji-item">🦚</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 19: Sacred Groves -->
+    <div class="slide-container" id="slide19">
+        <div class="slide-content">
+            <h1 class="slide-title">Sacred Groves</h1>
+            <div class="info-box" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                <p class="slide-text" style="color: white; text-align: left;">
+                    <strong>Sacred groves</strong> are undisturbed patches of forests found all over India. They are home to different kinds of plants and animals, including numerous medicinal plants.
+                    <br><br>
+                    These are protected by the local community - no one is allowed to harm any animals or cut trees in these groves.
+                    <br><br>
+                    Sacred groves are a <strong>community protected treasure of biodiversity!</strong>
+                </p>
+            </div>
+            <div class="emoji-container">
+                <span class="emoji-item floating">🌳</span>
+                <span class="emoji-item floating" style="animation-delay: 0.5s;">🌲</span>
+                <span class="emoji-item floating" style="animation-delay: 1s;">🌴</span>
+                <span class="emoji-item floating" style="animation-delay: 1.5s;">🦜</span>
+            </div>
+            <p class="slide-text" style="font-size: 1.3em; color: #0d7377; margin-top: 20px;">
+                <strong>We must protect biodiversity to ensure our planet is full of life!</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 20: Summary -->
+    <div class="slide-container" id="slide20">
+        <div class="slide-content">
+            <h1 class="slide-title">What We Learned!</h1>
+            <div class="activity-box">
+                <div class="activity-title">
+                    <span style="font-size: 1.5em;">📝</span> Key Points
+                </div>
+                <ul style="text-align: left; font-size: 1.1em; line-height: 2;">
+                    <li>Variety of plants and animals is called <strong>biodiversity</strong></li>
+                    <li>Plants can be grouped as <strong>herbs, shrubs, and trees</strong></li>
+                    <li>Plants can be <strong>dicots</strong> (two cotyledons) or <strong>monocots</strong> (one cotyledon)</li>
+                    <li>Leaf venation can be <strong>reticulate</strong> or <strong>parallel</strong></li>
+                    <li>Roots can be <strong>taproot</strong> or <strong>fibrous</strong></li>
+                    <li>Animals move by flying, walking, swimming, hopping, crawling</li>
+                    <li>Habitats can be <strong>terrestrial</strong> (land) or <strong>aquatic</strong> (water)</li>
+                    <li><strong>Adaptations</strong> help organisms survive in their habitats</li>
+                    <li>We must <strong>protect biodiversity</strong>!</li>
+                </ul>
+            </div>
+            <div class="emoji-container">
+                <span class="emoji-item bouncing">🌍</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.3s;">🌿</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.6s;">🦋</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.9s;">🐠</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn prev-btn" onclick="prevSlide()">Previous</button>
+        <button class="nav-btn next-btn" onclick="nextSlide()">Next</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 20;
+
+        function showSlide(n) {
+            document.querySelectorAll('.slide-container').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            document.getElementById(`slide${n}`).classList.add('active');
+            const progress = (n / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('slideNumber').textContent = `${n} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) {
+                nextSlide();
+            } else if (touchEndX > touchStartX + swipeThreshold) {
+                prevSlide();
+            }
+        }
+
+        showSlide(1);
+    </script>
+</body>
+</html>

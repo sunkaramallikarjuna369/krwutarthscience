@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Textbook - Interactive Visualizations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .chapter-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            animation: cardAppear 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .chapter-card:nth-child(1) { animation-delay: 0.1s; }
+        .chapter-card:nth-child(2) { animation-delay: 0.2s; }
+        .chapter-card:nth-child(3) { animation-delay: 0.3s; }
+        .chapter-card:nth-child(4) { animation-delay: 0.4s; }
+        .chapter-card:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+        }
+
+        .chapter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            border-radius: 25px 25px 0 0;
+        }
+
+        .chapter-card:nth-child(1)::before {
+            background: linear-gradient(90deg, #ff6b6b, #feca57);
+        }
+
+        .chapter-card:nth-child(2)::before {
+            background: linear-gradient(90deg, #11998e, #38ef7d);
+        }
+
+        .chapter-card:nth-child(3)::before {
+            background: linear-gradient(90deg, #f093fb, #f5576c);
+        }
+
+        .chapter-card:nth-child(4)::before {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .chapter-card:nth-child(5)::before {
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+        }
+
+        .chapter-icon {
+            font-size: 70px;
+            margin-bottom: 20px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .chapter-number {
+            font-size: 0.9em;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .chapter-title {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .chapter-desc {
+            font-size: 1em;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .chapter-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .chapter-card:nth-child(1) .explore-btn {
+            background: linear-gradient(90deg, #ff6b6b, #feca57);
+        }
+
+        .chapter-card:nth-child(2) .explore-btn {
+            background: linear-gradient(90deg, #11998e, #38ef7d);
+        }
+
+        .chapter-card:nth-child(3) .explore-btn {
+            background: linear-gradient(90deg, #f093fb, #f5576c);
+        }
+
+        .chapter-card:nth-child(4) .explore-btn {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .chapter-card:nth-child(5) .explore-btn {
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+        }
+
+        .explore-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            opacity: 0.8;
+        }
+
+        .footer p {
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+
+        .instructions {
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .instructions h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .instructions p {
+            font-size: 1em;
+            line-height: 1.8;
+        }
+
+        .emoji-decoration {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .emoji-decoration span {
+            font-size: 40px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .emoji-decoration span:nth-child(2) { animation-delay: 0.2s; }
+        .emoji-decoration span:nth-child(3) { animation-delay: 0.4s; }
+        .emoji-decoration span:nth-child(4) { animation-delay: 0.6s; }
+        .emoji-decoration span:nth-child(5) { animation-delay: 0.8s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .chapter-card {
+                padding: 20px;
+            }
+
+            .chapter-icon {
+                font-size: 50px;
+            }
+
+            .chapter-title {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Science Textbook</h1>
+            <p>Interactive Visualizations for Young Scientists!</p>
+            <div class="emoji-decoration">
+                <span>🔬</span>
+                <span>🌿</span>
+                <span>🍎</span>
+                <span>🧲</span>
+                <span>📏</span>
+            </div>
+        </header>
+
+        <div class="instructions">
+            <h3>How to Navigate</h3>
+            <p>
+                Click on any chapter card below to start learning! 
+                Use <strong>arrow keys</strong> or <strong>swipe</strong> to navigate between slides.
+                Press <strong>Space</strong> to go to the next slide.
+            </p>
+        </div>
+
+        <div class="chapters-grid">
+            <a href="chapter1/index.html" class="chapter-card">
+                <span class="chapter-icon">🔬</span>
+                <div class="chapter-number">Chapter 1</div>
+                <h2 class="chapter-title">The Wonderful World of Science</h2>
+                <p class="chapter-desc">
+                    Discover the magic of curiosity and learn how scientists explore the world around us through observation, questioning, and experimentation!
+                </p>
+                <div class="chapter-stats">
+                    <div class="stat">
+                        <span>📊</span> 15 Slides
+                    </div>
+                    <div class="stat">
+                        <span>⏱️</span> ~10 min
+                    </div>
+                </div>
+                <span class="explore-btn">Explore Chapter</span>
+            </a>
+
+            <a href="chapter2/index.html" class="chapter-card">
+                <span class="chapter-icon">🌿</span>
+                <div class="chapter-number">Chapter 2</div>
+                <h2 class="chapter-title">Diversity in the Living World</h2>
+                <p class="chapter-desc">
+                    Explore the amazing variety of plants and animals! Learn about herbs, shrubs, trees, leaf venation, roots, habitats, and biodiversity conservation.
+                </p>
+                <div class="chapter-stats">
+                    <div class="stat">
+                        <span>📊</span> 20 Slides
+                    </div>
+                    <div class="stat">
+                        <span>⏱️</span> ~15 min
+                    </div>
+                </div>
+                <span class="explore-btn">Explore Chapter</span>
+            </a>
+
+            <a href="chapter3/index.html" class="chapter-card">
+                <span class="chapter-icon">🍎</span>
+                <div class="chapter-number">Chapter 3</div>
+                <h2 class="chapter-title">Mindful Eating: A Path to a Healthy Body</h2>
+                <p class="chapter-desc">
+                    Learn about nutrients, balanced diet, vitamins, minerals, and healthy eating habits. Discover why junk food is harmful and millets are nutritious!
+                </p>
+                <div class="chapter-stats">
+                    <div class="stat">
+                        <span>📊</span> 22 Slides
+                    </div>
+                    <div class="stat">
+                        <span>⏱️</span> ~15 min
+                    </div>
+                </div>
+                <span class="explore-btn">Explore Chapter</span>
+            </a>
+
+            <a href="chapter4/index.html" class="chapter-card">
+                <span class="chapter-icon">🧲</span>
+                <div class="chapter-number">Chapter 4</div>
+                <h2 class="chapter-title">Exploring Magnets</h2>
+                <p class="chapter-desc">
+                    Discover the fascinating world of magnets! Learn about magnetic poles, attraction, repulsion, compass, and fun activities with magnets.
+                </p>
+                <div class="chapter-stats">
+                    <div class="stat">
+                        <span>📊</span> 18 Slides
+                    </div>
+                    <div class="stat">
+                        <span>⏱️</span> ~12 min
+                    </div>
+                </div>
+                <span class="explore-btn">Explore Chapter</span>
+            </a>
+
+            <a href="chapter5/index.html" class="chapter-card">
+                <span class="chapter-icon">📏</span>
+                <div class="chapter-number">Chapter 5</div>
+                <h2 class="chapter-title">Measurement and Motion</h2>
+                <p class="chapter-desc">
+                    Learn about standard units of measurement, how to measure length correctly, and different types of motion - linear, circular, and oscillatory!
+                </p>
+                <div class="chapter-stats">
+                    <div class="stat">
+                        <span>📊</span> 20 Slides
+                    </div>
+                    <div class="stat">
+                        <span>⏱️</span> ~15 min
+                    </div>
+                </div>
+                <span class="explore-btn">Explore Chapter</span>
+            </a>
+        </div>
+
+        <footer class="footer">
+            <p>Interactive Science Visualizations for High School Students</p>
+            <p>Created with care for young minds to explore and learn!</p>
+            <div class="emoji-decoration">
+                <span>🌟</span>
+                <span>📚</span>
+                <span>🎓</span>
+                <span>💡</span>
+                <span>🌟</span>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

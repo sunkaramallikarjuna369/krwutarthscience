@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 5: Measurement and Motion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .slide-container {
+            width: 100%;
+            min-height: 100vh;
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .slide-container.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-content {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 1000px;
+            width: 95%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-title {
+            font-size: 2.2em;
+            color: #0277bd;
+            text-align: center;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .slide-text {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #333;
+            text-align: center;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .prev-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #4facfe, #00f2fe, #11998e, #38ef7d);
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        .slide-number {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #0277bd;
+        }
+
+        .home-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #0277bd;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .home-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes moveRight {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(200px); }
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-30deg); }
+            50% { transform: rotate(30deg); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes oscillate {
+            0%, 100% { transform: translateX(-50px); }
+            50% { transform: translateX(50px); }
+        }
+
+        .floating { animation: float 3s ease-in-out infinite; }
+        .bouncing { animation: bounce 1s ease-in-out infinite; }
+        .moving { animation: moveRight 3s linear infinite alternate; }
+        .swinging { animation: swing 2s ease-in-out infinite; }
+        .spinning { animation: spin 3s linear infinite; }
+        .oscillating { animation: oscillate 2s ease-in-out infinite; }
+
+        .highlight {
+            background: linear-gradient(120deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        /* Ruler display */
+        .ruler {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .ruler-marks {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 3px solid #8B4513;
+        }
+
+        .ruler-mark {
+            text-align: center;
+            font-weight: bold;
+            color: #8B4513;
+        }
+
+        /* Unit cards */
+        .unit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .unit-card {
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            color: white;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .unit-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .unit-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .unit-desc {
+            font-size: 0.95em;
+        }
+
+        /* Motion types */
+        .motion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .motion-card {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .motion-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .motion-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .motion-name {
+            font-size: 1.2em;
+            color: #0277bd;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Info box */
+        .info-box {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            color: white;
+        }
+
+        .info-title {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Activity box */
+        .activity-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 3px dashed #4facfe;
+        }
+
+        .activity-title {
+            font-size: 1.3em;
+            color: #0277bd;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Emoji container */
+        .emoji-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .emoji-item {
+            font-size: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .emoji-item:hover {
+            transform: scale(1.3) rotate(10deg);
+        }
+
+        /* Comparison table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 15px;
+            font-size: 1.1em;
+        }
+
+        .comparison-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #e0f7fa;
+        }
+
+        .comparison-table tr:hover {
+            background: #b2ebf2;
+        }
+
+        /* Conversion display */
+        .conversion-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .conversion-formula {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+
+        /* Demo container */
+        .demo-container {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .demo-object {
+            font-size: 60px;
+        }
+
+        /* Reference point display */
+        .reference-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .reference-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            width: 200px;
+        }
+
+        .reference-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        /* Position display */
+        .position-demo {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            position: relative;
+            min-height: 200px;
+        }
+
+        .position-line {
+            width: 100%;
+            height: 5px;
+            background: #4CAF50;
+            position: absolute;
+            top: 50%;
+            left: 0;
+        }
+
+        .position-marker {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+        }
+
+        /* Scientist card */
+        .scientist-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 20px;
+            padding: 25px;
+            color: white;
+            margin: 20px 0;
+        }
+
+        .scientist-icon {
+            font-size: 80px;
+        }
+
+        /* Wise saying */
+        .wise-saying {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+            border: 3px solid #4CAF50;
+        }
+
+        /* Examples grid */
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .example-card {
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .example-card:hover {
+            transform: scale(1.1);
+        }
+
+        .example-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        /* Interactive motion demo */
+        .motion-demo {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            min-height: 150px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .motion-track {
+            width: 100%;
+            height: 5px;
+            background: #ff9800;
+            position: absolute;
+            top: 50%;
+        }
+
+        .motion-object {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-number" id="slideNumber">1 / 20</div>
+    <a href="../index.html" class="home-btn">Home</a>
+
+    <!-- Slide 1: Title -->
+    <div class="slide-container active" id="slide1">
+        <div class="slide-content">
+            <h1 class="slide-title">Chapter 5</h1>
+            <h2 class="slide-title" style="font-size: 1.8em; color: #00f2fe;">Measurement and Motion</h2>
+            <div class="ruler">
+                <div class="ruler-marks">
+                    <div class="ruler-mark">0</div>
+                    <div class="ruler-mark">1</div>
+                    <div class="ruler-mark">2</div>
+                    <div class="ruler-mark">3</div>
+                    <div class="ruler-mark">4</div>
+                    <div class="ruler-mark">5</div>
+                    <div class="ruler-mark">6</div>
+                    <div class="ruler-mark">7</div>
+                    <div class="ruler-mark">8</div>
+                    <div class="ruler-mark">9</div>
+                    <div class="ruler-mark">10 cm</div>
+                </div>
+            </div>
+            <p class="slide-text">
+                Learn how to measure things and understand different types of motion!
+            </p>
+            <div class="emoji-container">
+                <span class="emoji-item floating">📏</span>
+                <span class="emoji-item floating" style="animation-delay: 0.5s;">🚗</span>
+                <span class="emoji-item floating" style="animation-delay: 1s;">⏱️</span>
+                <span class="emoji-item floating" style="animation-delay: 1.5s;">🎡</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Why Measurement? -->
+    <div class="slide-container" id="slide2">
+        <div class="slide-content">
+            <h1 class="slide-title">Why Do We Need Measurement?</h1>
+            <p class="slide-text">
+                Imagine buying cloth without knowing how much you need, or cooking without measuring ingredients!
+            </p>
+            <div class="info-box">
+                <div class="info-title">
+                    <span style="font-size: 1.5em;">💡</span> Measurement is Important!
+                </div>
+                <p class="slide-text" style="color: white; text-align: left;">
+                    Measurement helps us:
+                    <br>- Compare quantities accurately
+                    <br>- Communicate sizes and amounts clearly
+                    <br>- Build things precisely
+                    <br>- Conduct scientific experiments
+                </p>
+            </div>
+            <div class="emoji-container">
+                <span class="emoji-item bouncing">👗</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.3s;">🍳</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.6s;">🏗️</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Non-Standard Units -->
+    <div class="slide-container" id="slide3">
+        <div class="slide-content">
+            <h1 class="slide-title">Non-Standard Units of Measurement</h1>
+            <p class="slide-text">
+                In ancient times, people used body parts to measure length!
+            </p>
+            <div class="examples-grid">
+                <div class="example-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="example-icon">✋</div>
+                    <div>Handspan</div>
+                </div>
+                <div class="example-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="example-icon">🦶</div>
+                    <div>Foot length</div>
+                </div>
+                <div class="example-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                    <div class="example-icon">💪</div>
+                    <div>Cubit (elbow to fingertip)</div>
+                </div>
+                <div class="example-card" style="background: linear-gradient(135deg, #f4d03f 0%, #e67e22 100%);">
+                    <div class="example-icon">🚶</div>
+                    <div>Pace (step)</div>
+                </div>
+            </div>
+            <div class="activity-box">
+                <div class="activity-title">
+                    <span style="font-size: 1.5em;">❓</span> Problem with Non-Standard Units
+                </div>
+                <p class="slide-text" style="text-align: left;">
+                    Different people have different hand sizes and foot lengths! So measurements would be different for the same object.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Standard Units -->
+    <div class="slide-container" id="slide4">
+        <div class="slide-content">
+            <h1 class="slide-title">Standard Units of Measurement</h1>
+            <p class="slide-text">
+                To solve this problem, scientists created <span class="highlight">STANDARD UNITS</span> that are the same everywhere in the world!
+            </p>
+            <div class="info-box" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                <div class="info-title">
+                    <span style="font-size: 1.5em;">🌍</span> SI Units (International System)
+                </div>
+                <p class="slide-text" style="color: white;">
+                    The standard unit of length is the <strong>METRE (m)</strong>
+                    <br><br>
+                    This is used by scientists and people all over the world!
+                </p>
+            </div>
+            <div class="wise-saying">
+                <p class="slide-text" style="color: #2E7D32;">
+                    "Standard units help everyone speak the same measurement language!"
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Units of Length -->
+    <div class="slide-container" id="slide5">
+        <div class="slide-content">
+            <h1 class="slide-title">Units of Length</h1>
+            <div class="unit-grid">
+                <div class="unit-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="unit-icon">📏</div>
+                    <div class="unit-name">Metre (m)</div>
+                    <div class="unit-desc">Basic unit of length</div>
+                </div>
+                <div class="unit-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                    <div class="unit-icon">📐</div>
+                    <div class="unit-name">Centimetre (cm)</div>
+                    <div class="unit-desc">1/100 of a metre</div>
+                </div>
+                <div class="unit-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="unit-icon">🔬</div>
+                    <div class="unit-name">Millimetre (mm)</div>
+                    <div class="unit-desc">1/1000 of a metre</div>
+                </div>
+                <div class="unit-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="unit-icon">🛣️</div>
+                    <div class="unit-name">Kilometre (km)</div>
+                    <div class="unit-desc">1000 metres</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Conversions -->
+    <div class="slide-container" id="slide6">
+        <div class="slide-content">
+            <h1 class="slide-title">Converting Between Units</h1>
+            <div class="conversion-box">
+                <h3 style="margin-bottom: 15px;">Remember These!</h3>
+                <div class="conversion-formula">1 metre (m) = 100 centimetres (cm)</div>
+                <div class="conversion-formula">1 centimetre (cm) = 10 millimetres (mm)</div>
+                <div class="conversion-formula">1 metre (m) = 1000 millimetres (mm)</div>
+                <div class="conversion-formula">1 kilometre (km) = 1000 metres (m)</div>
+            </div>
+            <div class="activity-box">
+                <div class="activity-title">
+                    <span style="font-size: 1.5em;">🧮</span> Practice!
+                </div>
+                <p class="slide-text" style="text-align: left;">
+                    5 m = 500 cm = 5000 mm
+                    <br>
+                    2 km = 2000 m
+                    <br>
+                    350 cm = 3.5 m
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Measuring Length -->
+    <div class="slide-container" id="slide7">
+        <div class="slide-content">
+            <h1 class="slide-title">How to Measure Length Correctly</h1>
+            <div class="activity-box">
+                <div class="activity-title">
+                    <span style="font-size: 1.5em;">📏</span> Steps to Measure
+                </div>
+                <ol style="text-align: left; font-size: 1.1em; line-height: 2;">
+                    <li>Place the <strong>zero mark</strong> of the scale at one end of the object</li>
+                    <li>Keep your eye <strong>directly above</strong> the mark you're reading</li>
+                    <li>Read the mark where the object ends</li>
+                    <li>If between two marks, note the <strong>smaller value</strong></li>
+                </ol>
+            </div>
+            <div class="info-box" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <div class="info-title">
+                    <span style="font-size: 1.5em;">⚠️</span> Avoid Parallax Error!
+                </div>
+                <p class="slide-text" style="color: white;">
+                    Always look at the scale from <strong>directly above</strong>, not from an angle. Looking from the side gives wrong readings!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Measuring Curved Lines -->
+    <div class="slide-container" id="slide8">
+        <div class="slide-content">
+            <h1 class="slide-title">Measuring Curved Lines</h1>
+            <p class="slide-text">
+                How do we measure something that isn't straight?
+            </p>
+            <div class="activity-box">
+                <div class="activity-title">
+                    <span style="font-size: 1.5em;">🧵</span> Using a Thread
+                </div>
+                <ol style="text-align: left; font-size: 1.1em; line-height: 2;">
+                    <li>Place a thread along the curved line</li>
+                    <li>Mark the starting and ending points on the thread</li>
+                    <li>Straighten the thread</li>
+                    <li>Measure the length between marks using a ruler</li>
+                </ol>
+            </div>
+            <div class="emoji-container">
+                <span class="emoji-item">🧵</span>
+                <span class="emoji-item">➡️</span>
+                <span class="emoji-item">📏</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Position and Reference Point -->
+    <div class="slide-container" id="slide9">
+        <div class="slide-content">
+            <h1 class="slide-title">Position and Reference Point</h1>
+            <p class="slide-text">
+                To describe where something is, we need a <span class="highlight">REFERENCE POINT</span>!
+            </p>
+            <div class="reference-display">
+                <div class="reference-card">
+                    <div class="reference-icon">🏫</div>
+                    <div style="font-weight: bold; color: #0277bd;">School</div>
+                    <div style="font-size: 0.9em;">Reference Point</div>
+                </div>
+                <div style="font-size: 40px;">➡️</div>
+                <div class="reference-card">
+                    <div class="reference-icon">🏠</div>
+                    <div style="font-weight: bold; color: #0277bd;">Home</div>
+                    <div style="font-size: 0.9em;">2 km from school</div>
+                </div>
+            </div>
+            <div class="info-box">
+                <p class="slide-text" style="color: white;">
+                    <strong>Position</strong> is the location of an object with respect to a reference point.
+                    <br><br>
+                    Example: "The shop is 500 metres from the bus stop" - here, the bus stop is the reference point!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: What is Motion? -->
+    <div class="slide-container" id="slide10">
+        <div class="slide-content">
+            <h1 class="slide-title">What is Motion?</h1>
+            <div class="demo-container">
+                <div class="demo-object moving">🚗</div>
+            </div>
+            <div class="info-box" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                <p class="slide-text" style="color: white; font-size: 1.2em;">
+                    When an object <strong>changes its position</strong> with respect to a reference point over time, it is said to be in <strong>MOTION</strong>.
+                </p>
+            </div>
+            <div class="wise-saying">
+                <p class="slide-text" style="color: #2E7D32;">
+                    "If position changes, it's motion. If position stays same, it's rest!"
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Rest vs Motion -->
+    <div class="slide-container" id="slide11">
+        <div class="slide-content">
+            <h1 class="slide-title">Rest vs Motion</h1>
+            <table class="comparison-table">
+                <tr>
+                    <th>REST</th>
+                    <th>MOTION</th>
+                </tr>
+                <tr>
+                    <td>Position does NOT change</td>
+                    <td>Position CHANGES</td>
+                </tr>
+                <tr>
+                    <td>Example: A parked car</td>
+                    <td>Example: A moving car</td>
+                </tr>
+                <tr>
+                    <td>Example: A tree</td>
+                    <td>Example: A flying bird</td>
+                </tr>
+                <tr>
+                    <td>Example: A sleeping cat</td>
+                    <td>Example: A running dog</td>
+                </tr>
+            </table>
+            <div class="emoji-container">
+                <span class="emoji-item">🌳</span>
+                <span class="emoji-item">🆚</span>
+                <span class="emoji-item moving">🚗</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: Types of Motion - Linear -->
+    <div class="slide-container" id="slide12">
+        <div class="slide-content">
+            <h1 class="slide-title">Types of Motion: Linear (Rectilinear)</h1>
+            <div class="motion-demo">
+                <div class="motion-track"></div>
+                <div class="motion-object moving" style="left: 10%;">🚂</div>
+            </div>
+            <div class="info-box">
+                <p class="slide-text" style="color: white; font-size: 1.2em;">
+                    <strong>Linear Motion</strong> is when an object moves in a <strong>straight line</strong>.
+                </p>
+            </div>
+            <div class="examples-grid">
+                <div class="example-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="example-icon">🚂</div>
+                    <div>Train on track</div>
+                </div>
+                <div class="example-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="example-icon">🍎</div>
+                    <div>Falling apple</div>
+                </div>
+                <div class="example-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="example-icon">🏃</div>
+                    <div>Running on track</div>
+                </div>
+                <div class="example-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="example-icon">🚗</div>
+                    <div>Car on highway</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 13: Types of Motion - Circular -->
+    <div class="slide-container" id="slide13">
+        <div class="slide-content">
+            <h1 class="slide-title">Types of Motion: Circular</h1>
+            <div class="demo-container">
+                <div class="demo-object spinning">🎡</div>
+            </div>
+            <div class="info-box" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <p class="slide-text" style="color: white; font-size: 1.2em;">
+                    <strong>Circular Motion</strong> is when an object moves in a <strong>circle</strong> around a fixed point.
+                </p>
+            </div>
+            <div class="examples-grid">
+                <div class="example-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="example-icon">🎡</div>
+                    <div>Ferris wheel</div>
+                </div>
+                <div class="example-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="example-icon">⏰</div>
+                    <div>Clock hands</div>
+                </div>
+                <div class="example-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="example-icon">🌍</div>
+                    <div>Earth around Sun</div>
+                </div>
+                <div class="example-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="example-icon">🚴</div>
+                    <div>Bicycle wheel</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 14: Types of Motion - Oscillatory -->
+    <div class="slide-container" id="slide14">
+        <div class="slide-content">
+            <h1 class="slide-title">Types of Motion: Oscillatory</h1>
+            <div class="demo-container">
+                <div class="demo-object oscillating">🔔</div>
+            </div>
+            <div class="info-box" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <p class="slide-text" style="color: white; font-size: 1.2em;">
+                    <strong>Oscillatory Motion</strong> is when an object moves <strong>back and forth</strong> (to and fro) about a fixed point.
+                </p>
+            </div>
+            <div class="examples-grid">
+                <div class="example-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="example-icon">🔔</div>
+                    <div>Ringing bell</div>
+                </div>
+                <div class="example-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="example-icon">🎸</div>
+                    <div>Guitar string</div>
+                </div>
+                <div class="example-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="example-icon">🪁</div>
+                    <div>Swing</div>
+                </div>
+                <div class="example-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="example-icon">⏰</div>
+                    <div>Pendulum</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 15: Periodic Motion -->
+    <div class="slide-container" id="slide15">
+        <div class="slide-content">
+            <h1 class="slide-title">Periodic Motion</h1>
+            <div class="info-box" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                <p class="slide-text" style="color: white; font-size: 1.2em;">
+                    <strong>Periodic Motion</strong> is motion that <strong>repeats itself</strong> after equal intervals of time.
+                </p>
+            </div>
+            <div class="examples-grid">
+                <div class="example-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                    <div class="example-icon">🌍</div>
+                    <div>Earth's rotation (24 hours)</div>
+                </div>
+                <div class="example-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                    <div class="example-icon">🌙</div>
+                    <div>Moon's orbit (28 days)</div>
+                </div>
+                <div class="example-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                    <div class="example-icon">💓</div>
+                    <div>Heartbeat</div>
+                </div>
+                <div class="example-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                    <div class="example-icon">⏰</div>
+                    <div>Pendulum clock</div>
+                </div>
+            </div>
+            <div class="wise-saying">
+                <p class="slide-text" style="color: #2E7D32;">
+                    "Circular and oscillatory motions are examples of periodic motion!"
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 16: Combined Motion -->
+    <div class="slide-container" id="slide16">
+        <div class="slide-content">
+            <h1 class="slide-title">Objects Can Have Multiple Motions!</h1>
+            <p class="slide-text">
+                Some objects show more than one type of motion at the same time!
+            </p>
+            <div class="motion-grid">
+                <div class="motion-card">
+                    <div class="motion-icon">🚴</div>
+                    <div class="motion-name">Bicycle</div>
+                    <p class="slide-text" style="font-size: 0.95em;">
+                        Wheels: Circular + Linear
+                        <br>Pedals: Circular
+                    </p>
+                </div>
+                <div class="motion-card">
+                    <div class="motion-icon">🎠</div>
+                    <div class="motion-name">Merry-go-round</div>
+                    <p class="slide-text" style="font-size: 0.95em;">
+                        Platform: Circular
+                        <br>Horses: Up-down (oscillatory)
+                    </p>
+                </div>
+                <div class="motion-card">
+                    <div class="motion-icon">🌍</div>
+                    <div class="motion-name">Earth</div>
+                    <p class="slide-text" style="font-size: 0.95em;">
+                        Rotation on axis: Circular
+                        <br>Revolution around Sun: Circular
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 17: Scientist - Aryabhata -->
+    <div class="slide-container" id="slide17">
+        <div class="slide-content">
+            <h1 class="slide-title">Know a Scientist</h1>
+            <div class="scientist-card">
+                <div class="scientist-icon">👨‍🔬</div>
+                <div>
+                    <h3 style="font-size: 1.5em; margin-bottom: 10px;">Aryabhata (476-550 CE)</h3>
+                    <p style="font-size: 1.1em;">
+                        An ancient Indian mathematician and astronomer. He was the first to explain that the <strong>Earth rotates on its axis</strong> and that the apparent movement of stars is due to Earth's rotation.
+                        <br><br>
+                        India's first satellite was named <strong>Aryabhata</strong> in his honour!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 18: Activities -->
+    <div class="slide-container" id="slide18">
+        <div class="slide-content">
+            <h1 class="slide-title">Activities for You!</h1>
+            <div class="activity-box">
+                <div class="activity-title">
+                    <span style="font-size: 1.5em;">📏</span> Activity: Measure Your Classroom
+                </div>
+                <p class="slide-text" style="text-align: left;">
+                    Use a metre scale to measure the length and width of your classroom. Convert the measurements to centimetres!
+                </p>
+            </div>
+            <div class="activity-box">
+                <div class="activity-title">
+                    <span style="font-size: 1.5em;">🔍</span> Activity: Find Types of Motion
+                </div>
+                <p class="slide-text" style="text-align: left;">
+                    Look around your home and school. List 5 examples each of linear, circular, and oscillatory motion!
+                </p>
+            </div>
+            <div class="activity-box">
+                <div class="activity-title">
+                    <span style="font-size: 1.5em;">🧵</span> Activity: Measure a Curved Path
+                </div>
+                <p class="slide-text" style="text-align: left;">
+                    Draw a curved line on paper. Use a thread to measure its length!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 19: Motion Summary Table -->
+    <div class="slide-container" id="slide19">
+        <div class="slide-content">
+            <h1 class="slide-title">Types of Motion - Summary</h1>
+            <table class="comparison-table">
+                <tr>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Examples</th>
+                </tr>
+                <tr>
+                    <td><strong>Linear</strong></td>
+                    <td>Movement in a straight line</td>
+                    <td>Train, falling ball, car on road</td>
+                </tr>
+                <tr>
+                    <td><strong>Circular</strong></td>
+                    <td>Movement in a circle</td>
+                    <td>Ferris wheel, clock hands, fan</td>
+                </tr>
+                <tr>
+                    <td><strong>Oscillatory</strong></td>
+                    <td>Back and forth movement</td>
+                    <td>Swing, pendulum, guitar string</td>
+                </tr>
+                <tr>
+                    <td><strong>Periodic</strong></td>
+                    <td>Repeats after equal time</td>
+                    <td>Earth's rotation, heartbeat</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Slide 20: Summary -->
+    <div class="slide-container" id="slide20">
+        <div class="slide-content">
+            <h1 class="slide-title">What We Learned!</h1>
+            <div class="activity-box">
+                <div class="activity-title">
+                    <span style="font-size: 1.5em;">📝</span> Key Points
+                </div>
+                <ul style="text-align: left; font-size: 1em; line-height: 1.8;">
+                    <li><strong>Standard units</strong> help everyone measure the same way</li>
+                    <li>The SI unit of length is the <strong>metre (m)</strong></li>
+                    <li>1 m = 100 cm = 1000 mm; 1 km = 1000 m</li>
+                    <li>Always avoid <strong>parallax error</strong> when measuring</li>
+                    <li><strong>Position</strong> is location with respect to a reference point</li>
+                    <li><strong>Motion</strong> is change in position over time</li>
+                    <li><strong>Linear motion</strong>: straight line movement</li>
+                    <li><strong>Circular motion</strong>: movement in a circle</li>
+                    <li><strong>Oscillatory motion</strong>: back and forth movement</li>
+                    <li><strong>Periodic motion</strong>: repeats after equal intervals</li>
+                </ul>
+            </div>
+            <div class="emoji-container">
+                <span class="emoji-item bouncing">📏</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.3s;">🚗</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.6s;">🎡</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.9s;">🎉</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn prev-btn" onclick="prevSlide()">Previous</button>
+        <button class="nav-btn next-btn" onclick="nextSlide()">Next</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 20;
+
+        function showSlide(n) {
+            document.querySelectorAll('.slide-container').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            document.getElementById(`slide${n}`).classList.add('active');
+            const progress = (n / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('slideNumber').textContent = `${n} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) {
+                nextSlide();
+            } else if (touchEndX > touchStartX + swipeThreshold) {
+                prevSlide();
+            }
+        }
+
+        showSlide(1);
+    </script>
+</body>
+</html>

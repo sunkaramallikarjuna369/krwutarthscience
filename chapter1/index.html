@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 1: The Wonderful World of Science</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .slide-container {
+            width: 100%;
+            min-height: 100vh;
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .slide-container.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-content {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 1000px;
+            width: 95%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-title {
+            font-size: 2.5em;
+            color: #4a1c7a;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .slide-text {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #333;
+            text-align: center;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .prev-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #00f2fe, #4facfe, #f5576c, #f093fb);
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        .slide-number {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #4a1c7a;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .spinning {
+            animation: spin 10s linear infinite;
+        }
+
+        .pulsing {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .bouncing {
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        /* 3D Scene */
+        .scene-3d {
+            perspective: 1000px;
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+        }
+
+        .cube {
+            width: 150px;
+            height: 150px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 8s linear infinite;
+            margin: 75px auto;
+        }
+
+        @keyframes rotateCube {
+            from { transform: rotateX(0) rotateY(0); }
+            to { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: bold;
+            border: 3px solid rgba(255,255,255,0.5);
+            border-radius: 10px;
+        }
+
+        .front { background: rgba(255, 99, 132, 0.8); transform: translateZ(75px); }
+        .back { background: rgba(54, 162, 235, 0.8); transform: rotateY(180deg) translateZ(75px); }
+        .right { background: rgba(255, 206, 86, 0.8); transform: rotateY(90deg) translateZ(75px); }
+        .left { background: rgba(75, 192, 192, 0.8); transform: rotateY(-90deg) translateZ(75px); }
+        .top { background: rgba(153, 102, 255, 0.8); transform: rotateX(90deg) translateZ(75px); }
+        .bottom { background: rgba(255, 159, 64, 0.8); transform: rotateX(-90deg) translateZ(75px); }
+
+        /* Interactive elements */
+        .emoji-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .emoji-item {
+            font-size: 60px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .emoji-item:hover {
+            transform: scale(1.3) rotate(10deg);
+        }
+
+        /* Scientific Method Steps */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .step {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .step.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .step:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .step-number {
+            background: white;
+            color: #764ba2;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            font-size: 1.1em;
+        }
+
+        /* Image gallery */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .gallery-item {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .gallery-icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .gallery-label {
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* Question box */
+        .question-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #f5576c;
+        }
+
+        .question-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        /* Activity box */
+        .activity-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 3px dashed #4facfe;
+        }
+
+        .activity-title {
+            font-size: 1.4em;
+            color: #4a1c7a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Jigsaw puzzle animation */
+        .puzzle-container {
+            display: grid;
+            grid-template-columns: repeat(3, 80px);
+            gap: 5px;
+            margin: 30px auto;
+            width: fit-content;
+        }
+
+        .puzzle-piece {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: puzzleFloat 2s ease-in-out infinite;
+        }
+
+        .puzzle-piece:nth-child(1) { animation-delay: 0s; }
+        .puzzle-piece:nth-child(2) { animation-delay: 0.2s; }
+        .puzzle-piece:nth-child(3) { animation-delay: 0.4s; }
+        .puzzle-piece:nth-child(4) { animation-delay: 0.6s; }
+        .puzzle-piece:nth-child(5) { animation-delay: 0.8s; }
+        .puzzle-piece:nth-child(6) { animation-delay: 1s; }
+        .puzzle-piece:nth-child(7) { animation-delay: 1.2s; }
+        .puzzle-piece:nth-child(8) { animation-delay: 1.4s; }
+        .puzzle-piece:nth-child(9) { animation-delay: 1.6s; }
+
+        @keyframes puzzleFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .puzzle-piece:hover {
+            transform: scale(1.2) rotate(10deg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Stars animation */
+        .stars-container {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.5); }
+        }
+
+        /* Pen animation */
+        .pen-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .pen {
+            font-size: 80px;
+            animation: penWrite 2s ease-in-out infinite;
+        }
+
+        @keyframes penWrite {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        /* Home button */
+        .home-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #4a1c7a;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .home-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Highlight text */
+        .highlight {
+            background: linear-gradient(120deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        /* Scientist card */
+        .scientist-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 25px;
+            color: white;
+            margin: 20px 0;
+        }
+
+        .scientist-icon {
+            font-size: 80px;
+        }
+
+        .scientist-info h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        /* Interactive quiz */
+        .quiz-container {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        .quiz-question {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            color: #4a1c7a;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .quiz-option:hover {
+            border-color: #764ba2;
+            transform: translateX(10px);
+        }
+
+        .quiz-option.correct {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .quiz-option.wrong {
+            background: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-number" id="slideNumber">1 / 15</div>
+    <a href="../index.html" class="home-btn">Home</a>
+
+    <!-- Slide 1: Title -->
+    <div class="slide-container active" id="slide1">
+        <div class="slide-content">
+            <div class="scene-3d">
+                <div class="cube">
+                    <div class="cube-face front">1</div>
+                    <div class="cube-face back">2</div>
+                    <div class="cube-face right">3</div>
+                    <div class="cube-face left">4</div>
+                    <div class="cube-face top">5</div>
+                    <div class="cube-face bottom">6</div>
+                </div>
+            </div>
+            <h1 class="slide-title">Chapter 1</h1>
+            <h2 class="slide-title" style="font-size: 2em; color: #f5576c;">The Wonderful World of Science</h2>
+            <p class="slide-text">Welcome to an amazing journey of discovery!</p>
+            <div class="emoji-container">
+                <span class="emoji-item floating">🔬</span>
+                <span class="emoji-item floating" style="animation-delay: 0.5s;">🌍</span>
+                <span class="emoji-item floating" style="animation-delay: 1s;">🚀</span>
+                <span class="emoji-item floating" style="animation-delay: 1.5s;">⭐</span>
+                <span class="emoji-item floating" style="animation-delay: 2s;">🧪</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Introduction to Curiosity -->
+    <div class="slide-container" id="slide2">
+        <div class="slide-content">
+            <h1 class="slide-title">We Are All Curious!</h1>
+            <p class="slide-text">
+                As human beings, we have always been <span class="highlight">curious</span> about our surroundings. 
+                We start exploring our surroundings and asking questions right from our childhood.
+            </p>
+            <div class="emoji-container">
+                <span class="emoji-item bouncing">👶</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.3s;">🤔</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.6s;">❓</span>
+            </div>
+            <p class="slide-text" style="margin-top: 20px;">
+                Did you enjoy discovering and exploring the world around you in the Preparatory Stage of school? 
+                As you enter the Middle Stage, we will continue this fascinating journey!
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 3: What is Science? -->
+    <div class="slide-container" id="slide3">
+        <div class="slide-content">
+            <h1 class="slide-title">What is Science?</h1>
+            <div class="question-box">
+                <div class="question-icon">🤔</div>
+                <p class="slide-text" style="text-align: left;">
+                    Science is a way of <span class="highlight">thinking, observing and doing things</span> 
+                    to understand the world we live in and to uncover the secrets of the universe.
+                </p>
+            </div>
+            <p class="slide-text">
+                Think of it as a <span class="highlight">big adventure</span>—we ask questions, 
+                explore the world and try to understand how things work!
+            </p>
+            <div class="emoji-container">
+                <span class="emoji-item pulsing">🔍</span>
+                <span class="emoji-item pulsing" style="animation-delay: 0.5s;">💡</span>
+                <span class="emoji-item pulsing" style="animation-delay: 1s;">🎯</span>
+            </div>
+            <p class="slide-text" style="font-size: 1.5em; color: #f5576c; margin-top: 20px;">
+                The most important thing is to have <strong>'CURIOSITY'</strong>!
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 4: Science is Everywhere -->
+    <div class="slide-container" id="slide4">
+        <div class="slide-content">
+            <h1 class="slide-title">Science is Everywhere!</h1>
+            <p class="slide-text">
+                Whether it is studying tiny grains of sand or massive mountains, 
+                a leaf of grass or a vast forest, there is always something new and exciting to discover!
+            </p>
+            <div class="image-gallery">
+                <div class="gallery-item">
+                    <div class="gallery-icon">🏔️</div>
+                    <div class="gallery-label">Mountains</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-icon">🏜️</div>
+                    <div class="gallery-label">Desert</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-icon">🏖️</div>
+                    <div class="gallery-label">Coast</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-icon">🌊</div>
+                    <div class="gallery-label">Ocean</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-icon">🌌</div>
+                    <div class="gallery-label">Galaxy</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-icon">🍳</div>
+                    <div class="gallery-label">Kitchen</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Wonder Questions -->
+    <div class="slide-container" id="slide5">
+        <div class="slide-content">
+            <h1 class="slide-title">Have You Ever Wondered?</h1>
+            <div class="stars-container" id="starsContainer">
+                <!-- Stars will be added by JavaScript -->
+            </div>
+            <div class="question-box">
+                <p class="slide-text" style="text-align: left;">
+                    <span style="font-size: 1.5em;">⭐</span> Why do the stars shine at night?<br><br>
+                    <span style="font-size: 1.5em;">🌸</span> How does a flower know when to bloom?<br><br>
+                    <span style="font-size: 1.5em;">🌈</span> Why does a rainbow appear after rain?
+                </p>
+            </div>
+            <p class="slide-text">
+                These are just a few of the many mysteries that <span class="highlight">science helps us unravel!</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 6: Science as a Puzzle -->
+    <div class="slide-container" id="slide6">
+        <div class="slide-content">
+            <h1 class="slide-title">Science is Like a Giant Puzzle!</h1>
+            <div class="puzzle-container">
+                <div class="puzzle-piece">🔬</div>
+                <div class="puzzle-piece">🌍</div>
+                <div class="puzzle-piece">🚀</div>
+                <div class="puzzle-piece">🧬</div>
+                <div class="puzzle-piece">⚡</div>
+                <div class="puzzle-piece">🌡️</div>
+                <div class="puzzle-piece">🧲</div>
+                <div class="puzzle-piece">💧</div>
+                <div class="puzzle-piece">🌱</div>
+            </div>
+            <p class="slide-text">
+                Every new discovery we make adds another piece to that puzzle. 
+                And you know the best thing about this puzzle?
+            </p>
+            <p class="slide-text" style="font-size: 1.4em; color: #f5576c; margin-top: 15px;">
+                <strong>There is no limit to what we can discover!</strong>
+            </p>
+            <p class="slide-text" style="margin-top: 15px;">
+                Every new piece of knowledge leads to more questions and more things to find out. 
+                Sometimes, we find that a piece has been put in the wrong place and needs to be moved. 
+                New discoveries often change our understanding of the world!
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 7: What Will We Explore? -->
+    <div class="slide-container" id="slide7">
+        <div class="slide-content">
+            <h1 class="slide-title">What Will We Explore?</h1>
+            <div class="image-gallery">
+                <div class="gallery-item" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                    <div class="gallery-icon">🌍</div>
+                    <div class="gallery-label">Planet Earth - Our Home</div>
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);">
+                    <div class="gallery-icon">🌿</div>
+                    <div class="gallery-label">Plants & Animals</div>
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="gallery-icon">🍎</div>
+                    <div class="gallery-label">Food & Nutrition</div>
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="gallery-icon">💧</div>
+                    <div class="gallery-label">Water & Its States</div>
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <div class="gallery-icon">🌡️</div>
+                    <div class="gallery-label">Hot & Cold</div>
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    <div class="gallery-icon">🧲</div>
+                    <div class="gallery-label">Magnets & Materials</div>
+                </div>
+            </div>
+            <p class="slide-text">
+                Earth is the only planet we know that supports life, and it has an environment that we must protect!
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 8: Materials Around Us -->
+    <div class="slide-container" id="slide8">
+        <div class="slide-content">
+            <h1 class="slide-title">Things Around Us</h1>
+            <p class="slide-text">
+                There are so many different things around us! What are they made of?
+            </p>
+            <div class="image-gallery">
+                <div class="gallery-item" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                    <div class="gallery-icon">📄</div>
+                    <div class="gallery-label">Paper</div>
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #c9d6ff 0%, #e2e2e2 100%);">
+                    <div class="gallery-icon">🔑</div>
+                    <div class="gallery-label">Metal Key</div>
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                    <div class="gallery-icon">📏</div>
+                    <div class="gallery-label">Plastic Ruler</div>
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                    <div class="gallery-icon">🧽</div>
+                    <div class="gallery-label">Rubber Eraser</div>
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="gallery-icon">🧲</div>
+                    <div class="gallery-label">Magnet</div>
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="gallery-icon">👕</div>
+                    <div class="gallery-label">Clothes</div>
+                </div>
+            </div>
+            <p class="slide-text" style="margin-top: 20px;">
+                Are they made of different materials? How do we separate different materials from one another?
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 9: Beyond Earth -->
+    <div class="slide-container" id="slide9">
+        <div class="slide-content">
+            <h1 class="slide-title">Beyond Earth!</h1>
+            <p class="slide-text">
+                Why limit our questions to the Earth alone? We can ask questions on things beyond!
+            </p>
+            <div class="stars-container" id="starsContainer2" style="height: 250px;">
+                <!-- Stars will be added by JavaScript -->
+            </div>
+            <div class="emoji-container">
+                <span class="emoji-item floating">☀️</span>
+                <span class="emoji-item floating" style="animation-delay: 0.5s;">🌙</span>
+                <span class="emoji-item floating" style="animation-delay: 1s;">⭐</span>
+                <span class="emoji-item floating" style="animation-delay: 1.5s;">🌟</span>
+                <span class="emoji-item floating" style="animation-delay: 2s;">✨</span>
+            </div>
+            <p class="slide-text">
+                The Sun, the Moon, and the millions of stars that shine in the sky!
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 10: The Pen Problem -->
+    <div class="slide-container" id="slide10">
+        <div class="slide-content">
+            <h1 class="slide-title">How Can We Find Answers?</h1>
+            <p class="slide-text">
+                You have already been finding answers to many of your questions! 
+                Let's see an example:
+            </p>
+            <div class="pen-container">
+                <span class="pen">🖊️</span>
+            </div>
+            <div class="question-box">
+                <p class="slide-text" style="text-align: left;">
+                    <strong>Problem:</strong> Your pen stops writing!<br><br>
+                    <strong>Question:</strong> "Why did my pen stop writing?"<br><br>
+                    <strong>Guess 1:</strong> Maybe the ink finished?<br>
+                    <strong>Test:</strong> Open the pen and check the ink refill.<br><br>
+                    <strong>If empty:</strong> Your guess was correct!<br>
+                    <strong>If not empty:</strong> Make another guess—maybe the ink dried up?
+                </p>
+            </div>
+            <p class="slide-text" style="color: #f5576c; font-weight: bold; margin-top: 20px;">
+                This is exactly how Science works! This is the Scientific Method!
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 11: Scientific Method -->
+    <div class="slide-container" id="slide11">
+        <div class="slide-content">
+            <h1 class="slide-title">The Scientific Method</h1>
+            <p class="slide-text" style="margin-bottom: 20px;">
+                Science is about following a step-by-step process that helps us find answers!
+            </p>
+            <div class="steps-container" id="stepsContainer">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-text"><strong>OBSERVE</strong> - First, we observe something interesting or that we don't understand</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-text"><strong>WONDER</strong> - This makes us wonder and think of a question about it</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-text"><strong>GUESS</strong> - Then, we guess a possible answer to that question</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-text"><strong>TEST</strong> - We test this guess through experiments or more observations</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-text"><strong>ANALYSE</strong> - We analyse the results to see if it answers our question</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: Everyone is a Scientist -->
+    <div class="slide-container" id="slide12">
+        <div class="slide-content">
+            <h1 class="slide-title">We Are All Scientists!</h1>
+            <p class="slide-text">
+                Scientists are people who follow the scientific method to solve problems or discover new things. 
+                But anyone who follows the scientific method is working like a scientist!
+            </p>
+            <div class="image-gallery">
+                <div class="gallery-item" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="gallery-icon">👨‍🍳</div>
+                    <div class="gallery-label">Cook wondering why dal spilled</div>
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="gallery-icon">🔧</div>
+                    <div class="gallery-label">Mechanic finding air leak in tyre</div>
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <div class="gallery-icon">💡</div>
+                    <div class="gallery-label">Electrician fixing a light bulb</div>
+                </div>
+            </div>
+            <p class="slide-text" style="font-size: 1.3em; color: #4a1c7a; margin-top: 20px;">
+                When we try to ask questions and find out answers, we are all, in a way, <span class="highlight">scientists!</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 13: Activity -->
+    <div class="slide-container" id="slide13">
+        <div class="slide-content">
+            <h1 class="slide-title">Activities for You!</h1>
+            <div class="activity-box">
+                <div class="activity-title">
+                    <span style="font-size: 1.5em;">📝</span> Activity 1.1: Let us think and write
+                </div>
+                <p class="slide-text" style="text-align: left;">
+                    Write about a similar problem that you tried to solve. What steps did you take?
+                </p>
+            </div>
+            <div class="activity-box">
+                <div class="activity-title">
+                    <span style="font-size: 1.5em;">🔍</span> Activity 1.2: Let us think and write
+                </div>
+                <p class="slide-text" style="text-align: left;">
+                    Describe a daily life situation where you think someone was following a scientific method.
+                </p>
+            </div>
+            <div class="activity-box">
+                <div class="activity-title">
+                    <span style="font-size: 1.5em;">❓</span> Activity 1.3: Let us think and write
+                </div>
+                <p class="slide-text" style="text-align: left;">
+                    If you have to ask "Why?" about something, what would you ask about?
+                    Try to write down how you would attempt to find an answer to your question.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 14: Science Together -->
+    <div class="slide-container" id="slide14">
+        <div class="slide-content">
+            <h1 class="slide-title">Science is Better Together!</h1>
+            <div class="emoji-container">
+                <span class="emoji-item bouncing">👧</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.2s;">👦</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.4s;">👧</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.6s;">👦</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.8s;">👧</span>
+            </div>
+            <p class="slide-text">
+                Science is rarely done alone. Scientists across the world work together, often in large teams.
+            </p>
+            <div class="question-box">
+                <p class="slide-text" style="text-align: center;">
+                    So, if you cannot find an answer yourself, <span class="highlight">ask your friends to help you out!</span>
+                    <br><br>
+                    It is always more fun to discover things together!
+                </p>
+            </div>
+            <p class="slide-text" style="margin-top: 20px;">
+                Of course, remember that you will not find answers to all your questions in Grade 6. 
+                Do not worry, you are embarking upon a journey of science for the next five years or even beyond!
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 15: Conclusion -->
+    <div class="slide-container" id="slide15">
+        <div class="slide-content">
+            <h1 class="slide-title">Be a "Whys" Person!</h1>
+            <div class="scene-3d">
+                <div class="cube">
+                    <div class="cube-face front">❓</div>
+                    <div class="cube-face back">🔬</div>
+                    <div class="cube-face right">💡</div>
+                    <div class="cube-face left">🌟</div>
+                    <div class="cube-face top">🚀</div>
+                    <div class="cube-face bottom">🎯</div>
+                </div>
+            </div>
+            <div class="question-box" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <p class="slide-text" style="color: white; font-size: 1.4em;">
+                    "After all, to be a <strong>wise person</strong>, you must be a <strong>"whys" person!</strong>"
+                </p>
+            </div>
+            <p class="slide-text">
+                Much like children enjoying the rain, science is all about <span class="highlight">joyful exploration</span>. 
+                Enjoy your scientific journey, keep exploring and never stop wondering about the amazing mysteries of the universe!
+            </p>
+            <p class="slide-text" style="font-size: 1.5em; color: #f5576c; margin-top: 20px;">
+                <strong>Are you ready to embark upon the exciting journey of science? Let us get started!!</strong>
+            </p>
+            <div class="emoji-container">
+                <span class="emoji-item pulsing">🎉</span>
+                <span class="emoji-item pulsing" style="animation-delay: 0.3s;">🚀</span>
+                <span class="emoji-item pulsing" style="animation-delay: 0.6s;">🌟</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn prev-btn" onclick="prevSlide()">Previous</button>
+        <button class="nav-btn next-btn" onclick="nextSlide()">Next</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 15;
+
+        function showSlide(n) {
+            // Hide all slides
+            document.querySelectorAll('.slide-container').forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            // Show current slide
+            document.getElementById(`slide${n}`).classList.add('active');
+
+            // Update progress bar
+            const progress = (n / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+
+            // Update slide number
+            document.getElementById('slideNumber').textContent = `${n} / ${totalSlides}`;
+
+            // Animate steps if on slide 11
+            if (n === 11) {
+                animateSteps();
+            }
+
+            // Generate stars for slides 5 and 9
+            if (n === 5) {
+                generateStars('starsContainer');
+            }
+            if (n === 9) {
+                generateStars('starsContainer2');
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        function animateSteps() {
+            const steps = document.querySelectorAll('.step');
+            steps.forEach((step, index) => {
+                setTimeout(() => {
+                    step.classList.add('visible');
+                }, index * 300);
+            });
+        }
+
+        function generateStars(containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.width = `${Math.random() * 4 + 2}px`;
+                star.style.height = star.style.width;
+                star.style.animationDelay = `${Math.random() * 2}s`;
+                container.appendChild(star);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Touch navigation for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) {
+                nextSlide();
+            } else if (touchEndX > touchStartX + swipeThreshold) {
+                prevSlide();
+            }
+        }
+
+        // Initialize
+        showSlide(1);
+    </script>
+</body>
+</html>

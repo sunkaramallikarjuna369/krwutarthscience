@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 4: Exploring Magnets</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .slide-container {
+            width: 100%;
+            min-height: 100vh;
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .slide-container.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-content {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 1000px;
+            width: 95%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-title {
+            font-size: 2.2em;
+            color: #5e35b1;
+            text-align: center;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .slide-text {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #333;
+            text-align: center;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .prev-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f5576c, #f093fb);
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        .slide-number {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #5e35b1;
+        }
+
+        .home-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #5e35b1;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .home-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes magnetAttract {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(20px); }
+        }
+
+        @keyframes magnetRepel {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-20px); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes compassNeedle {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .floating { animation: float 3s ease-in-out infinite; }
+        .bouncing { animation: bounce 1s ease-in-out infinite; }
+        .pulsing { animation: pulse 2s ease-in-out infinite; }
+        .attracting { animation: magnetAttract 1.5s ease-in-out infinite; }
+        .repelling { animation: magnetRepel 1.5s ease-in-out infinite; }
+
+        .highlight {
+            background: linear-gradient(120deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        /* Magnet display */
+        .magnet-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .magnet {
+            display: flex;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .magnet-pole {
+            padding: 30px 40px;
+            color: white;
+        }
+
+        .north-pole {
+            background: linear-gradient(135deg, #e53935 0%, #c62828 100%);
+        }
+
+        .south-pole {
+            background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
+        }
+
+        /* Magnet shapes */
+        .magnet-shapes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .shape-card {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .shape-card:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .shape-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .shape-name {
+            font-size: 1.1em;
+            color: #5e35b1;
+            font-weight: bold;
+        }
+
+        /* Materials grid */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .material-card {
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            color: white;
+        }
+
+        .material-card:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .material-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .material-name {
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        /* Attraction/Repulsion demo */
+        .demo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            margin: 30px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            border-radius: 20px;
+        }
+
+        .demo-magnet {
+            display: flex;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .demo-pole {
+            padding: 20px 30px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .demo-result {
+            font-size: 50px;
+        }
+
+        /* Compass */
+        .compass-container {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+            border: 5px solid #d4a574;
+        }
+
+        .compass-needle {
+            width: 10px;
+            height: 120px;
+            position: relative;
+            animation: compassNeedle 3s ease-in-out infinite;
+        }
+
+        .needle-north {
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 60px solid #e53935;
+            position: absolute;
+            top: 0;
+            left: -5px;
+        }
+
+        .needle-south {
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 60px solid #1e88e5;
+            position: absolute;
+            bottom: 0;
+            left: -5px;
+        }
+
+        .compass-direction {
+            position: absolute;
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #5e35b1;
+        }
+
+        .compass-n { top: 10px; }
+        .compass-s { bottom: 10px; }
+        .compass-e { right: 15px; }
+        .compass-w { left: 15px; }
+
+        /* Info box */
+        .info-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            color: white;
+        }
+
+        .info-title {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Activity box */
+        .activity-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 3px dashed #667eea;
+        }
+
+        .activity-title {
+            font-size: 1.3em;
+            color: #5e35b1;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Warning box */
+        .warning-box {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #ff9800;
+        }
+
+        /* Emoji container */
+        .emoji-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .emoji-item {
+            font-size: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .emoji-item:hover {
+            transform: scale(1.3) rotate(10deg);
+        }
+
+        /* Fun activities */
+        .fun-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .fun-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .fun-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .fun-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        /* Comparison table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            font-size: 1.1em;
+        }
+
+        .comparison-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f3e5f5;
+        }
+
+        .comparison-table tr:hover {
+            background: #e1bee7;
+        }
+
+        /* Interactive magnet demo */
+        .interactive-demo {
+            background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .magnet-pair {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .result-text {
+            font-size: 1.5em;
+            color: #5e35b1;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* 3D Magnet */
+        .magnet-3d-container {
+            perspective: 1000px;
+            width: 200px;
+            height: 100px;
+            margin: 30px auto;
+        }
+
+        .magnet-3d {
+            width: 200px;
+            height: 80px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateMagnet 5s linear infinite;
+        }
+
+        @keyframes rotateMagnet {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        .magnet-3d-face {
+            position: absolute;
+            width: 100px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5em;
+            color: white;
+        }
+
+        .magnet-3d-north {
+            background: linear-gradient(135deg, #e53935 0%, #c62828 100%);
+            transform: translateZ(50px);
+            border-radius: 10px 0 0 10px;
+        }
+
+        .magnet-3d-south {
+            background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
+            transform: translateZ(50px) translateX(100px);
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* Storage tips */
+        .storage-card {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 3px solid #ffc107;
+        }
+
+        .storage-title {
+            font-size: 1.3em;
+            color: #f57f17;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Wise saying */
+        .wise-saying {
+            background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+            border: 3px solid #7986cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-number" id="slideNumber">1 / 18</div>
+    <a href="../index.html" class="home-btn">Home</a>
+
+    <!-- Slide 1: Title -->
+    <div class="slide-container active" id="slide1">
+        <div class="slide-content">
+            <h1 class="slide-title">Chapter 4</h1>
+            <h2 class="slide-title" style="font-size: 1.8em; color: #764ba2;">Exploring Magnets</h2>
+            <div class="magnet-3d-container">
+                <div class="magnet-3d">
+                    <div class="magnet-3d-face magnet-3d-north">N</div>
+                    <div class="magnet-3d-face magnet-3d-south">S</div>
+                </div>
+            </div>
+            <p class="slide-text">
+                Discover the amazing world of magnets and their magical properties!
+            </p>
+            <div class="emoji-container">
+                <span class="emoji-item floating">🧲</span>
+                <span class="emoji-item floating" style="animation-delay: 0.5s;">🧭</span>
+                <span class="emoji-item floating" style="animation-delay: 1s;">🔩</span>
+                <span class="emoji-item floating" style="animation-delay: 1.5s;">📎</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Introduction to Magnets -->
+    <div class="slide-container" id="slide2">
+        <div class="slide-content">
+            <h1 class="slide-title">What is a Magnet?</h1>
+            <p class="slide-text">
+                A magnet is an object that can <span class="highlight">attract</span> certain materials like iron, steel, nickel, and cobalt.
+            </p>
+            <div class="magnet-display">
+                <div class="magnet pulsing">
+                    <div class="magnet-pole north-pole">N</div>
+                    <div class="magnet-pole south-pole">S</div>
+                </div>
+            </div>
+            <div class="info-box">
+                <div class="info-title">
+                    <span style="font-size: 1.5em;">💡</span> Fun Fact
+                </div>
+                <p class="slide-text" style="color: white;">
+                    The word "magnet" comes from <strong>Magnesia</strong>, a place in Greece where magnetic rocks were first found!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Shapes of Magnets -->
+    <div class="slide-container" id="slide3">
+        <div class="slide-content">
+            <h1 class="slide-title">Different Shapes of Magnets</h1>
+            <p class="slide-text">
+                Magnets come in many different shapes and sizes!
+            </p>
+            <div class="magnet-shapes">
+                <div class="shape-card">
+                    <div class="shape-icon">📏</div>
+                    <div class="shape-name">Bar Magnet</div>
+                </div>
+                <div class="shape-card">
+                    <div class="shape-icon">🔘</div>
+                    <div class="shape-name">Disc Magnet</div>
+                </div>
+                <div class="shape-card">
+                    <div class="shape-icon">⭕</div>
+                    <div class="shape-name">Ring Magnet</div>
+                </div>
+                <div class="shape-card">
+                    <div class="shape-icon">🧲</div>
+                    <div class="shape-name">U-shaped/Horseshoe</div>
+                </div>
+                <div class="shape-card">
+                    <div class="shape-icon">🔵</div>
+                    <div class="shape-name">Spherical Magnet</div>
+                </div>
+                <div class="shape-card">
+                    <div class="shape-icon">🔷</div>
+                    <div class="shape-name">Cylindrical Magnet</div>
+                </div>
+            </div>
+            <div class="wise-saying">
+                <p class="slide-text">
+                    "No matter what shape a magnet is, it always has <strong>TWO POLES</strong>!"
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Poles of a Magnet -->
+    <div class="slide-container" id="slide4">
+        <div class="slide-content">
+            <h1 class="slide-title">Poles of a Magnet</h1>
+            <p class="slide-text">
+                Every magnet has <span class="highlight">TWO POLES</span> - North Pole (N) and South Pole (S)
+            </p>
+            <div class="magnet-display">
+                <div class="magnet" style="font-size: 2em;">
+                    <div class="magnet-pole north-pole" style="padding: 40px 60px;">N</div>
+                    <div class="magnet-pole south-pole" style="padding: 40px 60px;">S</div>
+                </div>
+            </div>
+            <div class="info-box">
+                <div class="info-title">
+                    <span style="font-size: 1.5em;">⚠️</span> Important!
+                </div>
+                <p class="slide-text" style="color: white;">
+                    The poles of a magnet <strong>always exist in pairs</strong>. A single North pole or a single South pole <strong>cannot exist</strong>!
+                    <br><br>
+                    If you break a magnet, each piece will have its own North and South poles!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Finding Poles -->
+    <div class="slide-container" id="slide5">
+        <div class="slide-content">
+            <h1 class="slide-title">Where Are the Poles Strongest?</h1>
+            <div class="activity-box">
+                <div class="activity-title">
+                    <span style="font-size: 1.5em;">🔬</span> Activity: Iron Filings Test
+                </div>
+                <p class="slide-text" style="text-align: left;">
+                    When you bring a bar magnet near iron filings:
+                    <br><br>
+                    <strong>Most filings stick at the ENDS (poles)</strong> of the magnet!
+                    <br><br>
+                    Very few filings stick in the middle.
+                </p>
+            </div>
+            <div class="info-box" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <p class="slide-text" style="color: white; font-size: 1.2em;">
+                    The <strong>magnetic force is strongest at the poles</strong> of a magnet!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Magnetic and Non-Magnetic Materials -->
+    <div class="slide-container" id="slide6">
+        <div class="slide-content">
+            <h1 class="slide-title">Magnetic vs Non-Magnetic Materials</h1>
+            <div class="materials-grid">
+                <div class="material-card" style="background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);">
+                    <div class="material-icon">🔩</div>
+                    <div class="material-name">Iron Nail</div>
+                    <div style="font-size: 0.8em;">MAGNETIC</div>
+                </div>
+                <div class="material-card" style="background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);">
+                    <div class="material-icon">📎</div>
+                    <div class="material-name">Steel Pin</div>
+                    <div style="font-size: 0.8em;">MAGNETIC</div>
+                </div>
+                <div class="material-card" style="background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);">
+                    <div class="material-icon">🔑</div>
+                    <div class="material-name">Iron Key</div>
+                    <div style="font-size: 0.8em;">MAGNETIC</div>
+                </div>
+                <div class="material-card" style="background: linear-gradient(135deg, #f44336 0%, #c62828 100%);">
+                    <div class="material-icon">📄</div>
+                    <div class="material-name">Paper</div>
+                    <div style="font-size: 0.8em;">NON-MAGNETIC</div>
+                </div>
+                <div class="material-card" style="background: linear-gradient(135deg, #f44336 0%, #c62828 100%);">
+                    <div class="material-icon">🪵</div>
+                    <div class="material-name">Wood</div>
+                    <div style="font-size: 0.8em;">NON-MAGNETIC</div>
+                </div>
+                <div class="material-card" style="background: linear-gradient(135deg, #f44336 0%, #c62828 100%);">
+                    <div class="material-icon">🥤</div>
+                    <div class="material-name">Plastic</div>
+                    <div style="font-size: 0.8em;">NON-MAGNETIC</div>
+                </div>
+            </div>
+            <div class="info-box">
+                <p class="slide-text" style="color: white;">
+                    <strong>Magnetic materials</strong> are attracted to magnets (iron, steel, nickel, cobalt)
+                    <br><br>
+                    <strong>Non-magnetic materials</strong> are NOT attracted to magnets (wood, plastic, paper, glass)
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Attraction and Repulsion -->
+    <div class="slide-container" id="slide7">
+        <div class="slide-content">
+            <h1 class="slide-title">Attraction and Repulsion</h1>
+            <p class="slide-text">
+                What happens when two magnets come close to each other?
+            </p>
+            <div class="interactive-demo">
+                <h3 style="color: #5e35b1; margin-bottom: 20px;">Unlike Poles - ATTRACT!</h3>
+                <div class="magnet-pair">
+                    <div class="demo-magnet attracting">
+                        <div class="demo-pole north-pole">N</div>
+                        <div class="demo-pole south-pole">S</div>
+                    </div>
+                    <div class="demo-result">💕</div>
+                    <div class="demo-magnet attracting" style="animation-direction: reverse;">
+                        <div class="demo-pole north-pole">N</div>
+                        <div class="demo-pole south-pole">S</div>
+                    </div>
+                </div>
+                <div class="result-text" style="color: #4CAF50;">N-S or S-N = ATTRACTION!</div>
+            </div>
+            <div class="interactive-demo">
+                <h3 style="color: #5e35b1; margin-bottom: 20px;">Like Poles - REPEL!</h3>
+                <div class="magnet-pair">
+                    <div class="demo-magnet repelling">
+                        <div class="demo-pole north-pole">N</div>
+                        <div class="demo-pole south-pole">S</div>
+                    </div>
+                    <div class="demo-result">💨</div>
+                    <div class="demo-magnet repelling" style="animation-direction: reverse;">
+                        <div class="demo-pole south-pole">S</div>
+                        <div class="demo-pole north-pole">N</div>
+                    </div>
+                </div>
+                <div class="result-text" style="color: #f44336;">N-N or S-S = REPULSION!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Summary of Attraction/Repulsion -->
+    <div class="slide-container" id="slide8">
+        <div class="slide-content">
+            <h1 class="slide-title">Remember This Rule!</h1>
+            <table class="comparison-table">
+                <tr>
+                    <th>Poles Facing</th>
+                    <th>Result</th>
+                </tr>
+                <tr>
+                    <td><span style="color: #e53935; font-weight: bold;">N</span> - <span style="color: #1e88e5; font-weight: bold;">S</span></td>
+                    <td style="color: #4CAF50; font-weight: bold;">ATTRACTION 💕</td>
+                </tr>
+                <tr>
+                    <td><span style="color: #1e88e5; font-weight: bold;">S</span> - <span style="color: #e53935; font-weight: bold;">N</span></td>
+                    <td style="color: #4CAF50; font-weight: bold;">ATTRACTION 💕</td>
+                </tr>
+                <tr>
+                    <td><span style="color: #e53935; font-weight: bold;">N</span> - <span style="color: #e53935; font-weight: bold;">N</span></td>
+                    <td style="color: #f44336; font-weight: bold;">REPULSION 💨</td>
+                </tr>
+                <tr>
+                    <td><span style="color: #1e88e5; font-weight: bold;">S</span> - <span style="color: #1e88e5; font-weight: bold;">S</span></td>
+                    <td style="color: #f44336; font-weight: bold;">REPULSION 💨</td>
+                </tr>
+            </table>
+            <div class="wise-saying">
+                <p class="slide-text" style="font-size: 1.3em; color: #5e35b1;">
+                    <strong>"Opposites attract, likes repel!"</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Freely Suspended Magnet -->
+    <div class="slide-container" id="slide9">
+        <div class="slide-content">
+            <h1 class="slide-title">A Freely Suspended Magnet</h1>
+            <p class="slide-text">
+                What happens when a magnet is hung freely by a thread?
+            </p>
+            <div class="activity-box">
+                <div class="activity-title">
+                    <span style="font-size: 1.5em;">🧪</span> Activity: Suspend a Magnet
+                </div>
+                <p class="slide-text" style="text-align: left;">
+                    1. Tie a thread around the middle of a bar magnet<br>
+                    2. Hang it freely from a support<br>
+                    3. Let it come to rest<br>
+                    4. Observe which direction it points!
+                </p>
+            </div>
+            <div class="info-box" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                <p class="slide-text" style="color: white; font-size: 1.2em;">
+                    A freely suspended magnet always rests along the <strong>NORTH-SOUTH direction</strong>!
+                    <br><br>
+                    The end pointing North is the <strong>North Pole</strong>, and the end pointing South is the <strong>South Pole</strong>.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Magnetic Compass -->
+    <div class="slide-container" id="slide10">
+        <div class="slide-content">
+            <h1 class="slide-title">The Magnetic Compass</h1>
+            <p class="slide-text">
+                A compass uses a small magnet (needle) to find directions!
+            </p>
+            <div class="compass-container">
+                <div class="compass-direction compass-n">N</div>
+                <div class="compass-direction compass-s">S</div>
+                <div class="compass-direction compass-e">E</div>
+                <div class="compass-direction compass-w">W</div>
+                <div class="compass-needle">
+                    <div class="needle-north"></div>
+                    <div class="needle-south"></div>
+                </div>
+            </div>
+            <div class="info-box">
+                <div class="info-title">
+                    <span style="font-size: 1.5em;">🧭</span> How It Works
+                </div>
+                <p class="slide-text" style="color: white; text-align: left;">
+                    The compass needle is a small magnet that can rotate freely. It always points in the <strong>North-South direction</strong>.
+                    <br><br>
+                    This helps travelers, sailors, and hikers find their way!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Magnet and Compass Interaction -->
+    <div class="slide-container" id="slide11">
+        <div class="slide-content">
+            <h1 class="slide-title">Magnet Affects Compass!</h1>
+            <p class="slide-text">
+                When you bring a magnet near a compass, the needle moves!
+            </p>
+            <div class="interactive-demo">
+                <p class="slide-text">
+                    <strong>North pole of magnet near compass North:</strong> Needle moves AWAY (repulsion)
+                    <br><br>
+                    <strong>South pole of magnet near compass North:</strong> Needle moves CLOSER (attraction)
+                </p>
+            </div>
+            <div class="info-box" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <div class="info-title">
+                    <span style="font-size: 1.5em;">💡</span> Amazing Fact!
+                </div>
+                <p class="slide-text" style="color: white;">
+                    The magnetic effect can act <strong>through non-magnetic materials</strong> like wood, cardboard, plastic, and glass!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: Fun with Magnets -->
+    <div class="slide-container" id="slide12">
+        <div class="slide-content">
+            <h1 class="slide-title">Fun with Magnets!</h1>
+            <p class="slide-text">
+                Magnets can do amazing things! Try these fun activities:
+            </p>
+            <div class="fun-grid">
+                <div class="fun-card">
+                    <div class="fun-icon">📿</div>
+                    <div style="font-size: 1.2em; font-weight: bold; margin-bottom: 10px;">Magnetic Garland</div>
+                    <div>Make a chain of ring magnets floating in air!</div>
+                </div>
+                <div class="fun-card">
+                    <div class="fun-icon">🎯</div>
+                    <div style="font-size: 1.2em; font-weight: bold; margin-bottom: 10px;">Maze Game</div>
+                    <div>Move steel balls through a maze using a magnet below!</div>
+                </div>
+                <div class="fun-card">
+                    <div class="fun-icon">💧</div>
+                    <div style="font-size: 1.2em; font-weight: bold; margin-bottom: 10px;">Fishing Clip</div>
+                    <div>Pick up a paper clip from water without getting wet!</div>
+                </div>
+                <div class="fun-card">
+                    <div class="fun-icon">🚗</div>
+                    <div style="font-size: 1.2em; font-weight: bold; margin-bottom: 10px;">Magnet Cars</div>
+                    <div>Make cars that attract or repel each other!</div>
+                </div>
+            </div>
+            <p class="slide-text" style="font-size: 1.2em; color: #5e35b1; margin-top: 20px;">
+                <strong>Magnets can move objects without touching them!</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 13: Hopping Frog Activity -->
+    <div class="slide-container" id="slide13">
+        <div class="slide-content">
+            <h1 class="slide-title">Make a Hopping Frog!</h1>
+            <div class="activity-box">
+                <div class="activity-title">
+                    <span style="font-size: 1.5em;">🐸</span> Activity: Hopping Frog Toy
+                </div>
+                <p class="slide-text" style="text-align: left;">
+                    <strong>Materials needed:</strong>
+                    <br>- Ring magnets
+                    <br>- A scale/ruler
+                    <br>- Paper frog cutout
+                    <br>- Glue
+                    <br>- Flexible plastic strip
+                    <br><br>
+                    <strong>How to make:</strong>
+                    <br>1. Fix ring magnets along a scale in alternating N-S fashion
+                    <br>2. Paint a frog on paper and cut it out
+                    <br>3. Glue a ring magnet to the frog's base
+                    <br>4. Attach a plastic strip to the frog's magnet
+                    <br>5. Slide the frog over the scale and watch it HOP!
+                </p>
+            </div>
+            <div class="emoji-container">
+                <span class="emoji-item bouncing">🐸</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.3s;">🐸</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.6s;">🐸</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 14: Maglev Train -->
+    <div class="slide-container" id="slide14">
+        <div class="slide-content">
+            <h1 class="slide-title">Maglev Train - Magnetic Levitation!</h1>
+            <div class="info-box" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                <div class="info-title">
+                    <span style="font-size: 1.5em;">🚄</span> Amazing Technology!
+                </div>
+                <p class="slide-text" style="color: white; text-align: left;">
+                    <strong>Maglev trains</strong> use powerful magnets to float above the track!
+                    <br><br>
+                    The train levitates (floats) because of magnetic repulsion between the train and the track.
+                    <br><br>
+                    Since there is no friction with the track, these trains can travel at very high speeds!
+                </p>
+            </div>
+            <div class="emoji-container">
+                <span class="emoji-item floating">🚄</span>
+                <span class="emoji-item floating" style="animation-delay: 0.5s;">🧲</span>
+                <span class="emoji-item floating" style="animation-delay: 1s;">⚡</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 15: Taking Care of Magnets -->
+    <div class="slide-container" id="slide15">
+        <div class="slide-content">
+            <h1 class="slide-title">Taking Care of Magnets</h1>
+            <div class="storage-card">
+                <div class="storage-title">
+                    <span style="font-size: 1.5em;">🧲</span> How to Store Magnets Safely
+                </div>
+                <ul style="text-align: left; font-size: 1.1em; line-height: 2;">
+                    <li>Store magnets in <strong>pairs</strong> with unlike poles on the same side</li>
+                    <li>Keep a piece of <strong>wood</strong> between them</li>
+                    <li>Place pieces of <strong>soft iron</strong> across the ends</li>
+                </ul>
+            </div>
+            <div class="warning-box">
+                <div class="activity-title" style="color: #e65100;">
+                    <span style="font-size: 1.5em;">⚠️</span> Caution!
+                </div>
+                <ul style="text-align: left; font-size: 1.1em; line-height: 2; color: #333;">
+                    <li>Do NOT <strong>heat</strong> magnets</li>
+                    <li>Do NOT <strong>drop</strong> or <strong>hammer</strong> magnets</li>
+                    <li>Keep magnets away from <strong>mobile phones</strong> and <strong>remote controls</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 16: Pole Markings -->
+    <div class="slide-container" id="slide16">
+        <div class="slide-content">
+            <h1 class="slide-title">How Are Poles Marked?</h1>
+            <p class="slide-text">
+                Different magnets show their poles in different ways:
+            </p>
+            <div class="materials-grid">
+                <div class="material-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="material-icon">🔤</div>
+                    <div class="material-name">Letters N and S</div>
+                </div>
+                <div class="material-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="material-icon">⚪</div>
+                    <div class="material-name">White dot = North</div>
+                </div>
+                <div class="material-card" style="background: linear-gradient(135deg, #e53935 0%, #c62828 100%);">
+                    <div class="material-icon">🔴</div>
+                    <div class="material-name">Red = North pole</div>
+                </div>
+                <div class="material-card" style="background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);">
+                    <div class="material-icon">🔵</div>
+                    <div class="material-name">Blue = South pole</div>
+                </div>
+            </div>
+            <div class="info-box">
+                <p class="slide-text" style="color: white;">
+                    If a magnet has no markings, you can find its poles using a <strong>compass</strong> or by <strong>suspending it freely</strong>!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 17: Uses of Magnets -->
+    <div class="slide-container" id="slide17">
+        <div class="slide-content">
+            <h1 class="slide-title">Uses of Magnets</h1>
+            <p class="slide-text">
+                Magnets are used in many everyday objects!
+            </p>
+            <div class="fun-grid">
+                <div class="fun-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="fun-icon">🧭</div>
+                    <div>Compass for navigation</div>
+                </div>
+                <div class="fun-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                    <div class="fun-icon">🔊</div>
+                    <div>Speakers and headphones</div>
+                </div>
+                <div class="fun-card" style="background: linear-gradient(135deg, #f4d03f 0%, #e67e22 100%);">
+                    <div class="fun-icon">🚪</div>
+                    <div>Refrigerator doors</div>
+                </div>
+                <div class="fun-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="fun-icon">🏥</div>
+                    <div>MRI machines in hospitals</div>
+                </div>
+                <div class="fun-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="fun-icon">🔧</div>
+                    <div>Magnetic screwdrivers</div>
+                </div>
+                <div class="fun-card" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: #333;">
+                    <div class="fun-icon">🚄</div>
+                    <div>Maglev trains</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 18: Summary -->
+    <div class="slide-container" id="slide18">
+        <div class="slide-content">
+            <h1 class="slide-title">What We Learned!</h1>
+            <div class="activity-box">
+                <div class="activity-title">
+                    <span style="font-size: 1.5em;">📝</span> Key Points
+                </div>
+                <ul style="text-align: left; font-size: 1em; line-height: 1.8;">
+                    <li>A magnet has <strong>two poles</strong> - North and South</li>
+                    <li>Poles always exist in <strong>pairs</strong></li>
+                    <li><strong>Magnetic materials</strong> are attracted to magnets (iron, steel, nickel, cobalt)</li>
+                    <li><strong>Non-magnetic materials</strong> are not attracted (wood, plastic, paper)</li>
+                    <li>A freely suspended magnet rests along <strong>North-South direction</strong></li>
+                    <li>A <strong>compass</strong> uses a magnetic needle to find directions</li>
+                    <li><strong>Like poles repel</strong>, <strong>unlike poles attract</strong></li>
+                    <li>Magnetic effect can act through <strong>non-magnetic materials</strong></li>
+                    <li>Take care of magnets - don't heat, drop, or hammer them!</li>
+                </ul>
+            </div>
+            <div class="emoji-container">
+                <span class="emoji-item bouncing">🧲</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.3s;">🧭</span>
+                <span class="emoji-item bouncing" style="animation-delay: 0.6s;">🎉</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn prev-btn" onclick="prevSlide()">Previous</button>
+        <button class="nav-btn next-btn" onclick="nextSlide()">Next</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 18;
+
+        function showSlide(n) {
+            document.querySelectorAll('.slide-container').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            document.getElementById(`slide${n}`).classList.add('active');
+            const progress = (n / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('slideNumber').textContent = `${n} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) {
+                nextSlide();
+            } else if (touchEndX > touchStartX + swipeThreshold) {
+                prevSlide();
+            }
+        }
+
+        showSlide(1);
+    </script>
+</body>
+</html>
