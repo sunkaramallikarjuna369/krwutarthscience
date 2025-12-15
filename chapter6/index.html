@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 6: Materials Around Us</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .slide-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.5s ease-out;
+            min-height: 500px;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes shine {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.9); }
+        }
+
+        @keyframes dissolve {
+            0% { opacity: 1; transform: translateY(0); }
+            50% { opacity: 0.5; transform: translateY(10px); }
+            100% { opacity: 0.2; transform: translateY(20px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h1 {
+            color: #4a1c6b;
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #6b2d8b;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            color: #8b3dab;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #444;
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .emoji-large {
+            font-size: 4em;
+            display: block;
+            text-align: center;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .emoji-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 25px 0;
+        }
+
+        .emoji-item {
+            font-size: 3em;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .emoji-item:nth-child(2) { animation-delay: 0.3s; }
+        .emoji-item:nth-child(3) { animation-delay: 0.6s; }
+        .emoji-item:nth-child(4) { animation-delay: 0.9s; }
+        .emoji-item:nth-child(5) { animation-delay: 1.2s; }
+
+        /* 3D Cube Animation */
+        .cube-container {
+            perspective: 800px;
+            width: 150px;
+            height: 150px;
+            margin: 30px auto;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 8s infinite linear;
+        }
+
+        @keyframes rotateCube {
+            from { transform: rotateX(0deg) rotateY(0deg); }
+            to { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+        }
+
+        .cube-face.front { background: rgba(102, 126, 234, 0.8); transform: translateZ(75px); }
+        .cube-face.back { background: rgba(118, 75, 162, 0.8); transform: rotateY(180deg) translateZ(75px); }
+        .cube-face.right { background: rgba(240, 147, 251, 0.8); transform: rotateY(90deg) translateZ(75px); }
+        .cube-face.left { background: rgba(255, 154, 158, 0.8); transform: rotateY(-90deg) translateZ(75px); }
+        .cube-face.top { background: rgba(250, 208, 196, 0.8); transform: rotateX(90deg) translateZ(75px); }
+        .cube-face.bottom { background: rgba(132, 250, 176, 0.8); transform: rotateX(-90deg) translateZ(75px); }
+
+        /* Material Cards */
+        .material-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .material-card {
+            background: linear-gradient(145deg, #f0f0f0, #ffffff);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .material-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .material-card .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .material-card h4 {
+            color: #6b2d8b;
+            margin-bottom: 8px;
+        }
+
+        .material-card p {
+            font-size: 0.95em;
+            color: #666;
+        }
+
+        /* Property Cards */
+        .property-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .property-card .icon {
+            font-size: 3em;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .property-card h4 {
+            font-size: 1.3em;
+            margin-bottom: 8px;
+        }
+
+        .property-card p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1em;
+            margin: 0;
+        }
+
+        /* Lustrous Demo */
+        .lustrous-demo {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .lustrous-item {
+            text-align: center;
+        }
+
+        .lustrous-item.shiny .demo-circle {
+            background: linear-gradient(135deg, #ffd700, #ffec8b, #ffd700, #daa520);
+            background-size: 200% 200%;
+            animation: shine 2s linear infinite, glow 2s ease-in-out infinite;
+        }
+
+        .lustrous-item.dull .demo-circle {
+            background: linear-gradient(135deg, #8b7355, #a0826d, #8b7355);
+        }
+
+        .demo-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .demo-label {
+            font-weight: bold;
+            color: #6b2d8b;
+            font-size: 1.1em;
+        }
+
+        /* Transparency Demo */
+        .transparency-demo {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .transparency-item {
+            text-align: center;
+            width: 150px;
+        }
+
+        .transparency-box {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .transparency-box.transparent {
+            background: rgba(135, 206, 250, 0.2);
+            border: 3px solid rgba(135, 206, 250, 0.5);
+        }
+
+        .transparency-box.translucent {
+            background: rgba(255, 255, 255, 0.6);
+            border: 3px solid rgba(200, 200, 200, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .transparency-box.opaque {
+            background: linear-gradient(135deg, #8b4513, #a0522d);
+            border: 3px solid #654321;
+        }
+
+        .transparency-box .behind {
+            position: absolute;
+            font-size: 2em;
+            z-index: 1;
+        }
+
+        .transparency-box .front {
+            position: relative;
+            z-index: 2;
+            font-size: 1.5em;
+        }
+
+        /* Solubility Demo */
+        .solubility-demo {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .beaker {
+            width: 120px;
+            height: 150px;
+            background: linear-gradient(to bottom, rgba(135, 206, 250, 0.3), rgba(135, 206, 250, 0.6));
+            border: 4px solid #87ceeb;
+            border-top: none;
+            border-radius: 0 0 20px 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 20px;
+        }
+
+        .beaker::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            height: 15px;
+            background: #87ceeb;
+            border-radius: 5px;
+        }
+
+        .beaker.soluble .particles {
+            animation: dissolve 3s ease-in-out infinite;
+        }
+
+        .beaker .particles {
+            font-size: 1.5em;
+        }
+
+        .beaker-label {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #6b2d8b;
+        }
+
+        /* Matter Box */
+        .matter-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .matter-box h3 {
+            color: #d35400;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+        }
+
+        .matter-formula {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .formula-item {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .formula-item .icon {
+            font-size: 2em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .formula-item span {
+            font-weight: bold;
+            color: #d35400;
+        }
+
+        .formula-plus {
+            font-size: 2em;
+            color: #d35400;
+            font-weight: bold;
+        }
+
+        .formula-equals {
+            font-size: 2em;
+            color: #d35400;
+            font-weight: bold;
+        }
+
+        /* Units Table */
+        .units-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .units-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            font-size: 1.1em;
+        }
+
+        .units-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            background: white;
+        }
+
+        .units-table tr:hover td {
+            background: #f8f4ff;
+        }
+
+        /* Ayurveda Section */
+        .ayurveda-box {
+            background: linear-gradient(135deg, #a8e063 0%, #56ab2f 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            color: white;
+        }
+
+        .ayurveda-box h3 {
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .sanskrit-text {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            font-style: italic;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .property-pairs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .property-pair {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .property-pair span {
+            font-weight: bold;
+        }
+
+        /* Comparison Cards */
+        .comparison-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .comparison-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .comparison-card:hover {
+            transform: scale(1.05);
+        }
+
+        .comparison-card.hard {
+            border-top: 5px solid #e74c3c;
+        }
+
+        .comparison-card.soft {
+            border-top: 5px solid #3498db;
+        }
+
+        .comparison-card .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #74ebd5 0%, #acb6e5 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .info-box .icon {
+            font-size: 2em;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .info-box p {
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        /* Activity Box */
+        .activity-box {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .activity-box h4 {
+            color: #c0392b;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .activity-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .activity-box li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+        }
+
+        .activity-box li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        /* Examples Grid */
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .example-item {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .example-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .example-item .icon {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+        }
+
+        .example-item span {
+            font-weight: bold;
+            color: #6b2d8b;
+            font-size: 0.95em;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .nav-btn.prev {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #c0392b;
+        }
+
+        .nav-btn.next {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.3);
+            z-index: 100;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd700, #ff6b6b);
+            transition: width 0.3s;
+        }
+
+        /* Slide Counter */
+        .slide-counter {
+            position: fixed;
+            top: 15px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #6b2d8b;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Home Button */
+        .home-btn {
+            position: fixed;
+            top: 15px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #6b2d8b;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .home-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Summary Box */
+        .summary-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .summary-box h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .summary-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .summary-box li {
+            padding: 10px 0;
+            padding-left: 35px;
+            position: relative;
+            color: #444;
+            font-size: 1.05em;
+        }
+
+        .summary-box li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 25px;
+                margin: 10px;
+            }
+
+            h1 { font-size: 1.8em; }
+            h2 { font-size: 1.4em; }
+            p { font-size: 1em; }
+
+            .emoji-large { font-size: 3em; }
+            .emoji-item { font-size: 2em; }
+
+            .material-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lustrous-demo,
+            .transparency-demo,
+            .solubility-demo {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .comparison-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-btn {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <a href="../index.html" class="home-btn">Home</a>
+    <div class="slide-counter" id="slideCounter">1 / 22</div>
+
+    <div class="slide-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active" id="slide1">
+            <div class="cube-container">
+                <div class="cube">
+                    <div class="cube-face front">🪨</div>
+                    <div class="cube-face back">🪵</div>
+                    <div class="cube-face right">🔩</div>
+                    <div class="cube-face left">🧱</div>
+                    <div class="cube-face top">💎</div>
+                    <div class="cube-face bottom">🧴</div>
+                </div>
+            </div>
+            <h1>Chapter 6</h1>
+            <h2 style="text-align: center; color: #e74c3c;">Materials Around Us</h2>
+            <p style="text-align: center;">Discover the amazing world of materials and their properties!</p>
+            <div class="emoji-row">
+                <span class="emoji-item">🔬</span>
+                <span class="emoji-item">🪨</span>
+                <span class="emoji-item">🧪</span>
+                <span class="emoji-item">💡</span>
+                <span class="emoji-item">🌟</span>
+            </div>
+        </div>
+
+        <!-- Slide 2: Introduction -->
+        <div class="slide" id="slide2">
+            <h2>What Are Materials?</h2>
+            <span class="emoji-large">🤔</span>
+            <p>Look around you! Everything you see is made up of <strong>materials</strong>. Your desk, chair, books, clothes, and even your water bottle - all are made from different materials!</p>
+            <p>Materials are the substances from which objects are made. Different materials have different <strong>properties</strong> that make them useful for different purposes.</p>
+            <div class="info-box">
+                <span class="icon">💡</span>
+                <p>The same object can be made from different materials. For example, a chair can be made from wood, plastic, metal, or even bamboo!</p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Objects and Materials -->
+        <div class="slide" id="slide3">
+            <h2>Objects Made from Materials</h2>
+            <p>Let's explore some common objects and the materials they're made from:</p>
+            <div class="material-grid">
+                <div class="material-card">
+                    <span class="icon">🪑</span>
+                    <h4>Chair</h4>
+                    <p>Wood, Plastic, Metal, Bamboo</p>
+                </div>
+                <div class="material-card">
+                    <span class="icon">🥤</span>
+                    <h4>Bottle</h4>
+                    <p>Glass, Plastic, Metal, Clay</p>
+                </div>
+                <div class="material-card">
+                    <span class="icon">📚</span>
+                    <h4>Book</h4>
+                    <p>Paper, Cardboard, Leather</p>
+                </div>
+                <div class="material-card">
+                    <span class="icon">👕</span>
+                    <h4>Clothes</h4>
+                    <p>Cotton, Silk, Wool, Polyester</p>
+                </div>
+            </div>
+            <div class="info-box">
+                <span class="icon">🔍</span>
+                <p>An object can be made from a single material or a combination of different materials!</p>
+            </div>
+        </div>
+
+        <!-- Slide 4: Classification -->
+        <div class="slide" id="slide4">
+            <h2>Why Do We Classify Materials?</h2>
+            <span class="emoji-large">📊</span>
+            <p><strong>Classification</strong> is the method of arranging objects into groups based on their similarities or differences.</p>
+            <p>We classify materials to:</p>
+            <div class="examples-grid">
+                <div class="example-item">
+                    <span class="icon">🔍</span>
+                    <span>Study them easily</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">📈</span>
+                    <span>Observe patterns</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">🎯</span>
+                    <span>Choose right material</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">💡</span>
+                    <span>Understand properties</span>
+                </div>
+            </div>
+            <div class="info-box">
+                <span class="icon">📝</span>
+                <p>Just like we classify living things (plants and animals), we also classify non-living materials based on their properties!</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Lustrous vs Non-Lustrous -->
+        <div class="slide" id="slide5">
+            <h2>Lustrous vs Non-Lustrous</h2>
+            <p>Some materials have a <strong>shiny appearance</strong> while others look <strong>dull</strong>.</p>
+            <div class="lustrous-demo">
+                <div class="lustrous-item shiny">
+                    <div class="demo-circle">✨</div>
+                    <div class="demo-label">Lustrous (Shiny)</div>
+                    <p style="font-size: 0.9em; color: #666;">Gold, Silver, Copper, Iron</p>
+                </div>
+                <div class="lustrous-item dull">
+                    <div class="demo-circle">🪵</div>
+                    <div class="demo-label">Non-Lustrous (Dull)</div>
+                    <p style="font-size: 0.9em; color: #666;">Wood, Paper, Rubber, Cloth</p>
+                </div>
+            </div>
+            <div class="info-box">
+                <span class="icon">💡</span>
+                <p><strong>Lustrous materials</strong> reflect light and appear shiny. Most metals are lustrous. <strong>Non-lustrous materials</strong> do not reflect light and appear dull.</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Hard vs Soft -->
+        <div class="slide" id="slide6">
+            <h2>Hard vs Soft Materials</h2>
+            <p>Materials can be classified based on how they feel when we press them.</p>
+            <div class="comparison-container">
+                <div class="comparison-card hard">
+                    <span class="icon">🪨</span>
+                    <h4>Hard Materials</h4>
+                    <p>Difficult to compress or scratch</p>
+                    <p style="font-size: 0.85em; color: #888; margin-top: 10px;">Stone, Iron, Glass, Diamond</p>
+                </div>
+                <div class="comparison-card soft">
+                    <span class="icon">🧸</span>
+                    <h4>Soft Materials</h4>
+                    <p>Easy to compress or change shape</p>
+                    <p style="font-size: 0.85em; color: #888; margin-top: 10px;">Cotton, Sponge, Rubber, Clay</p>
+                </div>
+            </div>
+            <div class="info-box">
+                <span class="icon">🔬</span>
+                <p>Hard materials are used where strength is needed (like buildings), while soft materials are used for comfort (like pillows and mattresses).</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: Transparent Materials -->
+        <div class="slide" id="slide7">
+            <h2>Transparent Materials</h2>
+            <p>Materials through which we can <strong>see clearly</strong> are called <strong>transparent</strong>.</p>
+            <div class="transparency-demo">
+                <div class="transparency-item">
+                    <div class="transparency-box transparent">
+                        <span class="behind">🌸</span>
+                        <span class="front">🔍</span>
+                    </div>
+                    <div class="demo-label">Transparent</div>
+                    <p style="font-size: 0.85em; color: #666;">Light passes through completely</p>
+                </div>
+            </div>
+            <div class="examples-grid">
+                <div class="example-item">
+                    <span class="icon">🪟</span>
+                    <span>Glass</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">💧</span>
+                    <span>Water</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">🌬️</span>
+                    <span>Air</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">🧊</span>
+                    <span>Clear Plastic</span>
+                </div>
+            </div>
+            <div class="info-box">
+                <span class="icon">👁️</span>
+                <p>Objects behind transparent materials can be seen clearly. That's why windows are made of glass!</p>
+            </div>
+        </div>
+
+        <!-- Slide 8: Translucent Materials -->
+        <div class="slide" id="slide8">
+            <h2>Translucent Materials</h2>
+            <p>Materials through which we can see <strong>partially</strong> (not clearly) are called <strong>translucent</strong>.</p>
+            <div class="transparency-demo">
+                <div class="transparency-item">
+                    <div class="transparency-box translucent">
+                        <span class="behind" style="opacity: 0.4;">🌸</span>
+                        <span class="front">🔍</span>
+                    </div>
+                    <div class="demo-label">Translucent</div>
+                    <p style="font-size: 0.85em; color: #666;">Light passes through partially</p>
+                </div>
+            </div>
+            <div class="examples-grid">
+                <div class="example-item">
+                    <span class="icon">📄</span>
+                    <span>Oiled Paper</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">🪟</span>
+                    <span>Frosted Glass</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">🧴</span>
+                    <span>Thin Plastic</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">🏮</span>
+                    <span>Thin Cloth</span>
+                </div>
+            </div>
+            <div class="info-box">
+                <span class="icon">💡</span>
+                <p>Translucent materials allow some light to pass through but scatter it, so objects behind them appear blurry.</p>
+            </div>
+        </div>
+
+        <!-- Slide 9: Opaque Materials -->
+        <div class="slide" id="slide9">
+            <h2>Opaque Materials</h2>
+            <p>Materials through which we <strong>cannot see at all</strong> are called <strong>opaque</strong>.</p>
+            <div class="transparency-demo">
+                <div class="transparency-item">
+                    <div class="transparency-box opaque">
+                        <span class="front" style="color: white;">❌</span>
+                    </div>
+                    <div class="demo-label">Opaque</div>
+                    <p style="font-size: 0.85em; color: #666;">Light cannot pass through</p>
+                </div>
+            </div>
+            <div class="examples-grid">
+                <div class="example-item">
+                    <span class="icon">🪵</span>
+                    <span>Wood</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">🧱</span>
+                    <span>Brick</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">🔩</span>
+                    <span>Metal</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">📕</span>
+                    <span>Cardboard</span>
+                </div>
+            </div>
+            <div class="info-box">
+                <span class="icon">🚫</span>
+                <p>Opaque materials block all light. That's why walls are made of opaque materials - for privacy!</p>
+            </div>
+        </div>
+
+        <!-- Slide 10: Transparency Comparison -->
+        <div class="slide" id="slide10">
+            <h2>Comparing Transparency</h2>
+            <p>Let's compare all three types of materials based on how light passes through them:</p>
+            <div class="transparency-demo">
+                <div class="transparency-item">
+                    <div class="transparency-box transparent">
+                        <span class="behind">🌸</span>
+                    </div>
+                    <div class="demo-label">Transparent</div>
+                    <p style="font-size: 0.85em;">See clearly</p>
+                </div>
+                <div class="transparency-item">
+                    <div class="transparency-box translucent">
+                        <span class="behind" style="opacity: 0.4;">🌸</span>
+                    </div>
+                    <div class="demo-label">Translucent</div>
+                    <p style="font-size: 0.85em;">See partially</p>
+                </div>
+                <div class="transparency-item">
+                    <div class="transparency-box opaque">
+                        <span class="front" style="color: white;">❌</span>
+                    </div>
+                    <div class="demo-label">Opaque</div>
+                    <p style="font-size: 0.85em;">Cannot see</p>
+                </div>
+            </div>
+            <table class="units-table">
+                <tr>
+                    <th>Property</th>
+                    <th>Transparent</th>
+                    <th>Translucent</th>
+                    <th>Opaque</th>
+                </tr>
+                <tr>
+                    <td>Light passes</td>
+                    <td>Completely</td>
+                    <td>Partially</td>
+                    <td>Not at all</td>
+                </tr>
+                <tr>
+                    <td>Objects visible</td>
+                    <td>Clearly</td>
+                    <td>Blurry</td>
+                    <td>Not visible</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Slide 11: Soluble Materials -->
+        <div class="slide" id="slide11">
+            <h2>Soluble Materials</h2>
+            <p>Some materials <strong>dissolve completely</strong> in water. These are called <strong>soluble</strong> materials.</p>
+            <div class="solubility-demo">
+                <div style="text-align: center;">
+                    <div class="beaker soluble">
+                        <span class="particles">🧂</span>
+                    </div>
+                    <div class="beaker-label">Salt dissolving in water</div>
+                </div>
+            </div>
+            <div class="examples-grid">
+                <div class="example-item">
+                    <span class="icon">🧂</span>
+                    <span>Salt</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">🍬</span>
+                    <span>Sugar</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">🍯</span>
+                    <span>Honey</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">🧪</span>
+                    <span>Glucose</span>
+                </div>
+            </div>
+            <div class="info-box">
+                <span class="icon">💧</span>
+                <p>When a soluble material dissolves in water, it mixes completely and we cannot see it separately anymore!</p>
+            </div>
+        </div>
+
+        <!-- Slide 12: Insoluble Materials -->
+        <div class="slide" id="slide12">
+            <h2>Insoluble Materials</h2>
+            <p>Some materials <strong>do not dissolve</strong> in water. These are called <strong>insoluble</strong> materials.</p>
+            <div class="solubility-demo">
+                <div style="text-align: center;">
+                    <div class="beaker">
+                        <span class="particles">🪨</span>
+                    </div>
+                    <div class="beaker-label">Sand does NOT dissolve</div>
+                </div>
+            </div>
+            <div class="examples-grid">
+                <div class="example-item">
+                    <span class="icon">🏖️</span>
+                    <span>Sand</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">🪵</span>
+                    <span>Sawdust</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">🛢️</span>
+                    <span>Oil</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">🧱</span>
+                    <span>Chalk powder</span>
+                </div>
+            </div>
+            <div class="info-box">
+                <span class="icon">🔍</span>
+                <p>Insoluble materials remain separate from water. They may float, sink, or stay suspended but don't mix completely.</p>
+            </div>
+        </div>
+
+        <!-- Slide 13: Solubility Comparison -->
+        <div class="slide" id="slide13">
+            <h2>Soluble vs Insoluble</h2>
+            <p>Let's compare soluble and insoluble materials:</p>
+            <div class="comparison-container">
+                <div class="comparison-card" style="border-top: 5px solid #27ae60;">
+                    <span class="icon">💧</span>
+                    <h4>Soluble</h4>
+                    <p>Dissolves completely in water</p>
+                    <p style="font-size: 0.85em; color: #888; margin-top: 10px;">Salt, Sugar, Honey</p>
+                </div>
+                <div class="comparison-card" style="border-top: 5px solid #e74c3c;">
+                    <span class="icon">🚫</span>
+                    <h4>Insoluble</h4>
+                    <p>Does NOT dissolve in water</p>
+                    <p style="font-size: 0.85em; color: #888; margin-top: 10px;">Sand, Oil, Chalk</p>
+                </div>
+            </div>
+            <div class="activity-box">
+                <h4>🧪 Try This Activity!</h4>
+                <ul>
+                    <li>Take a glass of water</li>
+                    <li>Add a spoon of salt and stir - it dissolves!</li>
+                    <li>Now add some sand and stir - it doesn't dissolve!</li>
+                    <li>Observe the difference between soluble and insoluble materials</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 14: What is Matter? -->
+        <div class="slide" id="slide14">
+            <h2>What is Matter?</h2>
+            <span class="emoji-large">🌍</span>
+            <p>All materials share two common properties: they have <strong>mass</strong> and they occupy <strong>space (volume)</strong>.</p>
+            <div class="matter-box">
+                <h3>Definition of Matter</h3>
+                <p style="font-size: 1.3em; color: #d35400;"><strong>Anything that occupies space and has mass is called MATTER.</strong></p>
+                <div class="matter-formula">
+                    <div class="formula-item">
+                        <span class="icon">⚖️</span>
+                        <span>Mass</span>
+                    </div>
+                    <span class="formula-plus">+</span>
+                    <div class="formula-item">
+                        <span class="icon">📦</span>
+                        <span>Volume</span>
+                    </div>
+                    <span class="formula-equals">=</span>
+                    <div class="formula-item">
+                        <span class="icon">🌟</span>
+                        <span>Matter</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Mass -->
+        <div class="slide" id="slide15">
+            <h2>Mass - Quantity of Matter</h2>
+            <span class="emoji-large">⚖️</span>
+            <p><strong>Mass</strong> tells us the quantity of matter present in an object. It tells us how much matter something contains.</p>
+            <div class="property-card">
+                <span class="icon">📏</span>
+                <div>
+                    <h4>Units of Mass</h4>
+                    <p>Gram (g) and Kilogram (kg) are used to measure mass</p>
+                </div>
+            </div>
+            <div class="info-box">
+                <span class="icon">📝</span>
+                <div>
+                    <p><strong>Writing Rules:</strong></p>
+                    <p>- Kilogram is written as <strong>kg</strong> (lowercase, no space between k and g)</p>
+                    <p>- Always leave a space between number and unit: <strong>7 kg</strong> (not 7kg or 7kgs)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 16: Volume -->
+        <div class="slide" id="slide16">
+            <h2>Volume - Space Occupied</h2>
+            <span class="emoji-large">📦</span>
+            <p><strong>Volume</strong> is the space occupied by matter. It tells us how much space something takes up.</p>
+            <div class="property-card">
+                <span class="icon">🧪</span>
+                <div>
+                    <h4>Units of Volume</h4>
+                    <p>Litre (L) and Millilitre (mL) are commonly used to measure volume</p>
+                </div>
+            </div>
+            <div class="examples-grid">
+                <div class="example-item">
+                    <span class="icon">🥛</span>
+                    <span>500 mL milk</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">💧</span>
+                    <span>1 L water</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">🧃</span>
+                    <span>200 mL juice</span>
+                </div>
+                <div class="example-item">
+                    <span class="icon">🛢️</span>
+                    <span>5 L oil</span>
+                </div>
+            </div>
+            <div class="info-box">
+                <span class="icon">💡</span>
+                <p>The SI unit for volume is cubic metre (m³). <strong>1 m³ = 1000 L</strong></p>
+            </div>
+        </div>
+
+        <!-- Slide 17: Units Table -->
+        <div class="slide" id="slide17">
+            <h2>Units of Measurement</h2>
+            <p>Let's learn about the units used to measure mass and volume:</p>
+            <table class="units-table">
+                <tr>
+                    <th>Property</th>
+                    <th>Unit</th>
+                    <th>Symbol</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td>Mass</td>
+                    <td>Gram</td>
+                    <td>g</td>
+                    <td>50 g sugar</td>
+                </tr>
+                <tr>
+                    <td>Mass</td>
+                    <td>Kilogram</td>
+                    <td>kg</td>
+                    <td>5 kg rice</td>
+                </tr>
+                <tr>
+                    <td>Volume</td>
+                    <td>Millilitre</td>
+                    <td>mL</td>
+                    <td>500 mL water</td>
+                </tr>
+                <tr>
+                    <td>Volume</td>
+                    <td>Litre</td>
+                    <td>L</td>
+                    <td>2 L milk</td>
+                </tr>
+                <tr>
+                    <td>Volume</td>
+                    <td>Cubic metre</td>
+                    <td>m³</td>
+                    <td>10 m³ air</td>
+                </tr>
+            </table>
+            <div class="info-box">
+                <span class="icon">🔢</span>
+                <p><strong>Conversion:</strong> 1 kg = 1000 g | 1 L = 1000 mL | 1 m³ = 1000 L</p>
+            </div>
+        </div>
+
+        <!-- Slide 18: Is Air Matter? -->
+        <div class="slide" id="slide18">
+            <h2>Is Air Matter?</h2>
+            <span class="emoji-large">🌬️</span>
+            <p>Can we see air? No! But is air matter?</p>
+            <p><strong>Yes!</strong> Air is matter because:</p>
+            <div class="comparison-container">
+                <div class="comparison-card" style="border-top: 5px solid #3498db;">
+                    <span class="icon">⚖️</span>
+                    <h4>Air has Mass</h4>
+                    <p>A balloon filled with air weighs more than an empty balloon</p>
+                </div>
+                <div class="comparison-card" style="border-top: 5px solid #9b59b6;">
+                    <span class="icon">📦</span>
+                    <h4>Air occupies Space</h4>
+                    <p>Air fills up balloons, tires, and empty bottles</p>
+                </div>
+            </div>
+            <div class="info-box">
+                <span class="icon">💡</span>
+                <p>Even though we cannot see air, it is matter! Water, sand, pebbles, cups - all are examples of matter because they have mass and occupy space.</p>
+            </div>
+        </div>
+
+        <!-- Slide 19: Materials vs Matter -->
+        <div class="slide" id="slide19">
+            <h2>Materials and Matter</h2>
+            <p>What's the difference between materials and matter?</p>
+            <div class="comparison-container">
+                <div class="comparison-card" style="border-top: 5px solid #e67e22;">
+                    <span class="icon">🌍</span>
+                    <h4>Matter</h4>
+                    <p>Anything that has mass and occupies space</p>
+                    <p style="font-size: 0.85em; color: #888; margin-top: 10px;">Water, Air, Sand, Wood</p>
+                </div>
+                <div class="comparison-card" style="border-top: 5px solid #16a085;">
+                    <span class="icon">🧱</span>
+                    <h4>Materials</h4>
+                    <p>Types of matter used to make objects</p>
+                    <p style="font-size: 0.85em; color: #888; margin-top: 10px;">Plastic, Metal, Glass, Cloth</p>
+                </div>
+            </div>
+            <div class="info-box">
+                <span class="icon">📝</span>
+                <p><strong>Materials</strong> are specific types of matter that we use to create or make objects. All materials are matter, but we call them materials when we use them to make things!</p>
+            </div>
+        </div>
+
+        <!-- Slide 20: Ayurveda Classification -->
+        <div class="slide" id="slide20">
+            <h2>Ancient Indian Classification</h2>
+            <span class="emoji-large">🕉️</span>
+            <p>Did you know? Ancient India had its own system of classifying materials!</p>
+            <div class="ayurveda-box">
+                <h3>Ayurveda's 20 Properties (Gunas)</h3>
+                <div class="sanskrit-text">
+                    गुण मन्द हिम स्निग्ध श्लक्ष्ण सान्द्र मृदु स्थिराः।<br>
+                    गुणाः ससूक्ष्म विशदाः विंशतिः स विपर्ययाः॥
+                </div>
+                <p style="text-align: center;">Ayurveda describes 20 properties (10 pairs of opposites) to classify all physical matter!</p>
+            </div>
+        </div>
+
+        <!-- Slide 21: Ayurveda Properties -->
+        <div class="slide" id="slide21">
+            <h2>Ayurveda's 10 Pairs of Properties</h2>
+            <p>These properties describe all matter - living and non-living:</p>
+            <div class="property-pairs">
+                <div class="property-pair">
+                    <span>Guru (Heavy)</span> ↔ <span>Laghu (Light)</span>
+                </div>
+                <div class="property-pair">
+                    <span>Manda (Slow)</span> ↔ <span>Tikshna (Fast)</span>
+                </div>
+                <div class="property-pair">
+                    <span>Hima (Cold)</span> ↔ <span>Ushna (Hot)</span>
+                </div>
+                <div class="property-pair">
+                    <span>Snigdha (Oily)</span> ↔ <span>Ruksha (Dry)</span>
+                </div>
+                <div class="property-pair">
+                    <span>Shlakshana (Smooth)</span> ↔ <span>Khara (Rough)</span>
+                </div>
+                <div class="property-pair">
+                    <span>Sandra (Solid)</span> ↔ <span>Drava (Liquid)</span>
+                </div>
+                <div class="property-pair">
+                    <span>Mridu (Soft)</span> ↔ <span>Kathina (Hard)</span>
+                </div>
+                <div class="property-pair">
+                    <span>Sthira (Stable)</span> ↔ <span>Chala (Moving)</span>
+                </div>
+                <div class="property-pair">
+                    <span>Sukshma (Small)</span> ↔ <span>Sthula (Big)</span>
+                </div>
+                <div class="property-pair">
+                    <span>Vishada (Non-slimy)</span> ↔ <span>Picchila (Slimy)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 22: Summary -->
+        <div class="slide" id="slide22">
+            <h2>Chapter Summary</h2>
+            <div class="summary-box">
+                <h3>Key Points to Remember:</h3>
+                <ul>
+                    <li>Objects are made from different <strong>materials</strong></li>
+                    <li><strong>Classification</strong> helps us study and organize materials</li>
+                    <li>Materials can be <strong>lustrous</strong> (shiny) or <strong>non-lustrous</strong> (dull)</li>
+                    <li>Materials can be <strong>hard</strong> or <strong>soft</strong></li>
+                    <li>Based on light: <strong>Transparent</strong>, <strong>Translucent</strong>, or <strong>Opaque</strong></li>
+                    <li>In water: <strong>Soluble</strong> (dissolves) or <strong>Insoluble</strong> (doesn't dissolve)</li>
+                    <li><strong>Matter</strong> = anything with mass + occupies space</li>
+                    <li><strong>Mass</strong> is measured in grams (g) and kilograms (kg)</li>
+                    <li><strong>Volume</strong> is measured in litres (L) and millilitres (mL)</li>
+                    <li>Ayurveda classifies matter using 20 properties (10 pairs)</li>
+                </ul>
+            </div>
+            <div class="emoji-row">
+                <span class="emoji-item">🎉</span>
+                <span class="emoji-item">🌟</span>
+                <span class="emoji-item">📚</span>
+                <span class="emoji-item">🏆</span>
+                <span class="emoji-item">👏</span>
+            </div>
+            <p style="text-align: center; font-size: 1.3em; color: #6b2d8b;"><strong>Great job completing Chapter 6!</strong></p>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="nav-btn prev" onclick="prevSlide()">Previous</button>
+            <button class="nav-btn next" onclick="nextSlide()">Next</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 22;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n > totalSlides) currentSlide = 1;
+            if (n < 1) currentSlide = totalSlides;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            document.getElementById(`slide${currentSlide}`).classList.add('active');
+            
+            // Update progress bar
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            
+            // Update slide counter
+            document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+            
+            // Update button states
+            document.querySelector('.nav-btn.prev').disabled = currentSlide === 1;
+            document.querySelector('.nav-btn.next').disabled = currentSlide === totalSlides;
+        }
+
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        // Touch navigation
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+            }
+        }
+
+        // Initialize
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
